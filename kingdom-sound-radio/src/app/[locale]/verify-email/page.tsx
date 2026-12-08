@@ -4,7 +4,10 @@ import { resolveLocale, sp } from "@/lib/page";
 import { sql } from "@/lib/db";
 import { hashToken } from "@/lib/auth/tokens";
 
-export const metadata: Metadata = { title: "Verify email", robots: { index: false }, referrer: "no-referrer" };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.auth.verifyTitle, robots: { index: false }, referrer: "no-referrer" };
+}
 
 export default async function VerifyPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, t } = await resolveLocale(params);

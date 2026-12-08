@@ -85,10 +85,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <PlayerProvider streams={streams.map((s) => ({ id: s.id, label: s.label, url: s.url, bitrate_kbps: s.bitrate_kbps }))} locale={locale} signedIn={!!user}>
           <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/90 backdrop-blur">
             <div className="container flex h-16 items-center gap-3">
-              <Link href={L("")} className="shrink-0" aria-label="The Kingdom Sound Radio — home">
+              <Link href={L("")} className="shrink-0" aria-label={t.common.homeLink}>
                 <Logo />
               </Link>
-              <nav className="ml-4 hidden items-center lg:flex" aria-label="Main">
+              <nav className="ml-4 hidden items-center lg:flex" aria-label={t.common.mainNav}>
                 {primary.map((it) => (
                   <NavLink key={it.href} href={it.href}>{it.label}</NavLink>
                 ))}
@@ -115,9 +115,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Footer locale={locale} t={t} />
           <PlayerBar
             locale={locale}
-            t={{ ...t.live, listenLive: t.common.listenLive, share: t.common.share, copied: t.common.copied, chapters: t.common.chapters }}
+            t={{ ...t.live, listenLive: t.common.listenLive, share: t.common.share, copied: t.common.copied, chapters: t.common.chapters, seek: t.common.seek, restart: t.common.restart }}
           />
           <BottomNav
+            label={t.common.mainNav}
             items={[
               { href: L(""), label: t.nav.home, icon: "home", exact: true },
               { href: L("/live"), label: t.nav.live.split(" ")[0] ?? t.nav.live, icon: "live" },

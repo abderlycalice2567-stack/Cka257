@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { localizedMeta, resolveLocale } from "@/lib/page";
-import { formatDate } from "@/lib/i18n";
+import { formatDate, tagLabel } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
 import { env } from "@/lib/env";
 import { getArticle } from "@/modules/content";
@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Link href={`/${locale}/news`} className="text-sm font-semibold text-accent hover:underline">← {t.nav.news}</Link>
       <div className="mt-6 flex items-center gap-2">
-        <span className="eyebrow">{a.category}</span>
+        <span className="eyebrow">{tagLabel(t, a.category)}</span>
         {a.is_sample && <SampleBadge label={t.common.sample} />}
       </div>
       <h1 className="mt-2 text-3xl font-bold md:text-5xl">{a.title}</h1>

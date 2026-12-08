@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { localizedMeta, resolveLocale } from "@/lib/page";
-import { formatDate } from "@/lib/i18n";
+import { formatDate, tagLabel } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/config";
 import { getCurrentUser } from "@/lib/auth/session";
 import { listPresenters, listPrograms, latestEpisodes } from "@/modules/catalog";
@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [user, { current, upcoming }, episodes, featured, presenters, platforms, articles, events, devotional, testimonies, layout] = await Promise.all([
     getCurrentUser(),
     onAirAndNext(),
-    latestEpisodes(8),
+    latestEpisodes(locale, 8),
     listPrograms({ featured: true }),
     listPresenters(),
     visiblePlatforms(),
@@ -115,10 +115,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {presenters.slice(0, 5).map((p) => (
             <Link key={p.id} href={L(`/presenters/${p.slug}`)} className="card flex flex-col items-center gap-3 p-5 text-center hover:shadow-lift">
-              <Avatar name={p.display_name} size={72} />
+              <Avatar name={pick(p.display_name, locale)} size={72} />
               <div>
-                <p className="font-semibold">{p.display_name}</p>
-                <p className="text-xs text-muted">{pick(p.title, locale)}</p>
+                <p className="font-semibold">{pick(p.display_name, locale)}</p>
+                {!p.is_sample && <p className="text-xs text-muted">{pick(p.title, locale)}</p>}
               </div>
               {p.is_sample && <SampleBadge label={t.common.sample} />}
             </Link>
@@ -134,7 +134,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {articles.map((a) => (
               <Link key={a.id} href={L(`/news/${a.slug}`)} className="card flex flex-col gap-2 p-6 hover:shadow-lift">
                 <div className="flex items-center gap-2">
-                  <span className="eyebrow !text-[10px]">{a.category}</span>
+                  <span className="eyebrow !text-[10px]">{tagLabel(t, a.category)}</span>
                   {a.is_sample && <SampleBadge label={t.common.sample} />}
                 </div>
                 <h3 className="text-lg font-semibold">{a.title}</h3>
@@ -159,7 +159,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </div>
                 <div className="min-w-0">
                   <p className="font-semibold">{pick(e.title, locale)}</p>
-                  <p className="text-xs text-muted">{e.location}</p>
+                  <p className="text-xs text-muted">{e.location || t.common.locationTba}</p>
                   {e.is_sample && <div className="mt-2"><SampleBadge label={t.common.sample} /></div>}
                 </div>
               </li>

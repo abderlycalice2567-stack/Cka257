@@ -51,11 +51,11 @@ export function ContactForm({ locale, t }: P) {
       <div>
         <label htmlFor="f-topic" className="label">{t.forms.topic}</label>
         <select id="f-topic" name="topic" className="input" defaultValue="general">
-          <option value="general">General</option>
+          <option value="general">{t.common.topicGeneral}</option>
           <option value="programs">{t.nav.programs}</option>
-          <option value="technical">Technical / listening help</option>
+          <option value="technical">{t.common.topicTechnical}</option>
           <option value="partnership">{t.support.sponsorTitle}</option>
-          <option value="pastoral">Pastoral care (confidential)</option>
+          <option value="pastoral">{t.common.topicPastoral}</option>
         </select>
       </div>
       <Field name="body" label={t.forms.message} required textarea maxLength={4000} />

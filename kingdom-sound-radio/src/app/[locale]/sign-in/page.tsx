@@ -7,7 +7,10 @@ import { formMessages } from "@/lib/form-messages";
 import { ActionForm, Field, Submit } from "@/components/forms/action-form";
 import { signIn } from "../actions";
 
-export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.auth.signInTitle, robots: { index: false } };
+}
 
 export default async function SignInPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, t } = await resolveLocale(params);

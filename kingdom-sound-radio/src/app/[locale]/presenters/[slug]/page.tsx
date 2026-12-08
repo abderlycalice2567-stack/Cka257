@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const p = await getPresenter(slug);
-  return p ? localizedMeta(locale, `/presenters/${slug}`, p.display_name, pick(p.bio, locale).slice(0, 160)) : {};
+  return p ? localizedMeta(locale, `/presenters/${slug}`, pick(p.display_name, locale), pick(p.bio, locale).slice(0, 160)) : {};
 }
 
 export default async function PresenterPage({ params }: { params: Params }) {
@@ -26,16 +26,16 @@ export default async function PresenterPage({ params }: { params: Params }) {
   if (!p) notFound();
   const [programs, user] = await Promise.all([programsForPresenter(p.id), getCurrentUser()]);
   const sets = await userSets(user?.id);
-  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: p.display_name, jobTitle: pick(p.title, locale), url: `${env.appUrl}/${locale}/presenters/${slug}`, worksFor: { "@type": "RadioStation", name: "The Kingdom Sound Radio" } };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: pick(p.display_name, locale), jobTitle: pick(p.title, locale), url: `${env.appUrl}/${locale}/presenters/${slug}`, worksFor: { "@type": "RadioStation", name: "The Kingdom Sound Radio" } };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="border-b border-line bg-navy text-ivory">
         <div className="container flex flex-col gap-6 py-12 sm:flex-row sm:items-center">
-          <Avatar name={p.display_name} src={mediaUrl(p.photo_key)} size={128} />
+          <Avatar name={pick(p.display_name, locale)} src={mediaUrl(p.photo_key)} size={128} />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{pick(p.title, locale)}</p>
-            <h1 className="mt-2 text-3xl font-bold md:text-5xl">{p.display_name}</h1>
+            {!p.is_sample && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{pick(p.title, locale)}</p>}
+            <h1 className="mt-2 text-3xl font-bold md:text-5xl">{pick(p.display_name, locale)}</h1>
             {p.is_sample && <div className="mt-3"><SampleBadge label={t.common.sample} /></div>}
             <div className="mt-5 [&_.btn-outline]:border-ivory/25 [&_.btn-outline]:bg-transparent [&_.btn-outline]:text-ivory">
               <FollowButton targetType="presenter" targetId={p.id} active={sets.follows.has(p.id)} signedIn={!!user} locale={locale} labels={{ follow: t.common.follow, following: t.common.following, signIn: t.common.follow }} />

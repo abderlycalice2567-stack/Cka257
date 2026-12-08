@@ -48,6 +48,15 @@ for (const l of ["en", "fr", "ht"]) {
   }
   check(`all ${pages.length} public pages return 200 (${l})`, bad.length === 0, bad.join(", "));
 }
+// One language at a time: replay lists follow the site language.
+const visibleText = (html) => html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+const homeEn = visibleText(await (await get("/en")).text());
+const homeFr = visibleText(await (await get("/fr")).text());
+const podcastsHt = visibleText(await (await get("/ht/podcasts")).text());
+check("English home lists no French replays", homeEn.includes("Walking in Faith") && !homeEn.includes("Prière pour les nations"));
+check("French home lists no English replays", homeFr.includes("Marcher par la foi") && !homeFr.includes("Walking in Faith"));
+check("Creole replays list only Creole episodes", podcastsHt.includes("Mache ak lafwa") && !podcastsHt.includes("Walking in Faith") && !podcastsHt.includes("Marcher par la foi"));
+check("sample presenter shows a translated role on French pages", homeFr.includes("Animateur du matin") && !homeFr.includes("Morning Host"));
 check("unknown program slug returns 404", (await get("/en/programs/does-not-exist")).status === 404);
 check("unknown page returns 404", (await get("/en/not-a-page")).status === 404);
 check("root redirects to a language", [307, 308].includes((await get("/")).status));

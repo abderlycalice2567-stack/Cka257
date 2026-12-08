@@ -1,6 +1,6 @@
 import "server-only";
 import { sql } from "@/lib/db";
-import type { Tr } from "./catalog";
+import { presenterNameSql, type PresenterName, type Tr } from "./catalog";
 
 export type Occurrence = {
   id: string;
@@ -16,7 +16,7 @@ export type Occurrence = {
   category_slug: string | null;
   category_name: Tr | null;
   languages: string[];
-  presenters: string[];
+  presenters: PresenterName[];
 };
 
 /** Keeps the rolling window of generated occurrences filled (cheap, idempotent). */
@@ -33,8 +33,8 @@ export async function occurrencesBetween(from: Date, to: Date, opts: { includeCa
     SELECT o.id, o.starts_at, o.ends_at, o.status, o.is_special, o.is_rebroadcast, o.note,
            p.id AS program_id, p.slug AS program_slug, p.title AS program_title, p.languages,
            c.slug AS category_slug, c.name AS category_name,
-           coalesce((SELECT array_agg(pr.display_name ORDER BY pp.sort) FROM program_presenters pp
-                      JOIN presenters pr ON pr.id = pp.presenter_id WHERE pp.program_id = p.id), '{}') AS presenters
+           coalesce((SELECT jsonb_agg(${presenterNameSql()} ORDER BY pp.sort) FROM program_presenters pp
+                      JOIN presenters pr ON pr.id = pp.presenter_id WHERE pp.program_id = p.id), '[]'::jsonb) AS presenters
       FROM broadcast_occurrences o
       JOIN programs p ON p.id = o.program_id AND p.status = 'published'
       LEFT JOIN categories c ON c.id = p.category_id

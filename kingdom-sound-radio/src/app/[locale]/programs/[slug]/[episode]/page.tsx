@@ -119,7 +119,7 @@ export default async function EpisodePage({ params, searchParams }: { params: Pa
           )}
           {e.topics.length > 0 && (
             <div className="card p-5">
-              <h2 className="mb-2 font-semibold">Topics</h2>
+              <h2 className="mb-2 font-semibold">{t.common.topics}</h2>
               <ul className="flex flex-wrap gap-2">
                 {e.topics.map((x) => <li key={x}><Link className="chip hover:border-accent" href={`/${locale}/podcasts?q=${encodeURIComponent(x)}`}>#{x}</Link></li>)}
               </ul>

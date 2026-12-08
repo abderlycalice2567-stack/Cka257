@@ -49,7 +49,7 @@ export default async function SchedulePage({ params }: { params: Promise<{ local
             category: o.category_slug,
             categoryName: o.category_name ? pick(o.category_name, locale) : null,
             languages: o.languages,
-            presenters: o.presenters,
+            presenters: o.presenters.map((n) => pick(n, locale)),
           }))}
           labels={{
             today: t.common.today,

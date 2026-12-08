@@ -17,14 +17,14 @@ export default async function PodcastsPage({ params, searchParams }: { params: P
     q: sp(q.q),
     program: sp(q.program) || undefined,
     category: sp(q.category) || undefined,
-    language: sp(q.language) || undefined,
     presenter: sp(q.presenter) || undefined,
     from: /^\d{4}-\d{2}-\d{2}$/.test(sp(q.from) ?? "") ? sp(q.from) : undefined,
     to: /^\d{4}-\d{2}-\d{2}$/.test(sp(q.to) ?? "") ? sp(q.to) : undefined,
     sort: (["newest", "oldest", "relevance"].includes(sp(q.sort) ?? "") ? sp(q.sort) : undefined) as "newest" | "oldest" | "relevance" | undefined,
     page: Number(sp(q.page)) || 1,
   };
-  const [res, programs, categories, presenters] = await Promise.all([searchEpisodes(f), listPrograms(), listCategories(), listPresenters()]);
+  // One language at a time: replays always follow the site language chosen in the header.
+  const [res, programs, categories, presenters] = await Promise.all([searchEpisodes({ ...f, language: locale }), listPrograms(), listCategories(), listPresenters()]);
   const qs = (page: number) => {
     const u = new URLSearchParams();
     for (const [k, v] of Object.entries(f)) if (v && k !== "page") u.set(k, String(v));
@@ -63,34 +63,25 @@ export default async function PodcastsPage({ params, searchParams }: { params: P
             <label className="label" htmlFor="presenter">{t.nav.presenters}</label>
             <select id="presenter" name="presenter" defaultValue={f.presenter ?? ""} className="input">
               <option value="">—</option>
-              {presenters.map((p) => <option key={p.slug} value={p.slug}>{p.display_name}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="label" htmlFor="language">{t.common.language}</label>
-            <select id="language" name="language" defaultValue={f.language ?? ""} className="input">
-              <option value="">{t.common.allLanguages}</option>
-              <option value="en">English</option>
-              <option value="fr">Français</option>
-              <option value="ht">Kreyòl</option>
+              {presenters.map((p) => <option key={p.slug} value={p.slug}>{pick(p.display_name, locale)}</option>)}
             </select>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="label" htmlFor="from">From</label>
+              <label className="label" htmlFor="from">{t.common.dateFrom}</label>
               <input id="from" type="date" name="from" defaultValue={f.from} className="input !px-2" />
             </div>
             <div>
-              <label className="label" htmlFor="to">To</label>
+              <label className="label" htmlFor="to">{t.common.dateTo}</label>
               <input id="to" type="date" name="to" defaultValue={f.to} className="input !px-2" />
             </div>
           </div>
           <div>
-            <label className="label" htmlFor="sort">Sort</label>
+            <label className="label" htmlFor="sort">{t.common.sort}</label>
             <select id="sort" name="sort" defaultValue={f.sort ?? ""} className="input">
-              <option value="">{f.q ? "Relevance" : "Newest"}</option>
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
+              <option value="">{f.q ? t.common.sortRelevance : t.common.sortNewest}</option>
+              <option value="newest">{t.common.sortNewest}</option>
+              <option value="oldest">{t.common.sortOldest}</option>
             </select>
           </div>
           <div className="flex gap-2">
@@ -105,7 +96,7 @@ export default async function PodcastsPage({ params, searchParams }: { params: P
               {res.items.map((e) => <EpisodeCard key={e.id} e={e} locale={locale} t={t} />)}
             </div>
           ) : <EmptyState>{t.common.none}</EmptyState>}
-          <Pagination page={res.page} total={res.total} pageSize={res.pageSize} hrefFor={qs} labels={{ next: t.common.next, previous: t.common.previous }} />
+          <Pagination page={res.page} total={res.total} pageSize={res.pageSize} hrefFor={qs} labels={{ next: t.common.next, previous: t.common.previous, nav: t.common.pagination }} />
         </div>
       </div>
     </>

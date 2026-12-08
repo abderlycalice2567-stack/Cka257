@@ -15,6 +15,7 @@ You only see the sections your role allows.
 
 ## Producer / Editor — episodes
 1. **Episodes & media → New episode / upload**: choose the program, title, description, language, scripture references, topics, and upload the audio (MP3, M4A, OGG or WAV, up to 95 MB). Add chapters as lines like `12:30 Interview begins`, and the transcript if you have one.
+   - **Language matters:** the public site shows one language at a time. An episode marked *French* appears only on the French site, *Kreyòl* only on the Kreyòl site, and so on. If a broadcast is offered in several languages, upload one episode per language.
 2. The episode starts as **awaiting review** and is **private** — not on the site, not in podcast feeds.
 3. An **Editor** reviews it, ticks the rights confirmation (music licences, guest consent, privacy) and clicks **→ published**. Publishing is refused without that confirmation.
 4. To take something down, move it to **archived**.

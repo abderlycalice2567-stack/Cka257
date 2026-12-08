@@ -129,11 +129,11 @@ export function NavLink({ href, children, exact = false }: { href: string; child
   );
 }
 
-export function BottomNav({ items }: { items: { href: string; label: string; icon: "home" | "live" | "schedule" | "replay" | "profile"; exact?: boolean }[] }) {
+export function BottomNav({ items, label }: { label: string; items: { href: string; label: string; icon: "home" | "live" | "schedule" | "replay" | "profile"; exact?: boolean }[] }) {
   const pathname = usePathname() || "";
   const icons = { home: I.Home, live: I.Radio, schedule: I.Calendar, replay: I.Replay, profile: I.User };
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label="Primary">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" aria-label={label}>
       <ul className="grid grid-cols-5">
         {items.map((it) => {
           const Icon = icons[it.icon];

@@ -15,7 +15,10 @@ import { LocalTime } from "@/components/ui/local-time";
 import { ActionForm, Checkbox, Field, Submit } from "@/components/forms/action-form";
 import { deleteAccount, resendVerification, signOut, updateNotifications, updateSettings } from "../actions";
 
-export const metadata: Metadata = { title: "Account", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.account.title, robots: { index: false } };
+}
 
 export default async function AccountPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, t } = await resolveLocale(params);
@@ -90,7 +93,7 @@ export default async function AccountPage({ params, searchParams }: { params: Pr
           ) : <p className="text-sm text-muted">{t.account.empty}</p>}
           <h2 className="mb-3 mt-6 font-semibold">{t.account.followedPresenters}</h2>
           {d.presenters.length ? (
-            <ul className="space-y-1.5 text-sm">{d.presenters.map((p) => <li key={p.id}><Link className="link" href={L(`/presenters/${p.slug}`)}>{p.display_name}</Link></li>)}</ul>
+            <ul className="space-y-1.5 text-sm">{d.presenters.map((p) => <li key={p.id}><Link className="link" href={L(`/presenters/${p.slug}`)}>{pick(p.display_name, locale)}</Link></li>)}</ul>
           ) : <p className="text-sm text-muted">{t.account.empty}</p>}
         </section>
         <section className="card p-5">

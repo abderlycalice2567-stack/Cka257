@@ -7,7 +7,10 @@ import { formMessages } from "@/lib/form-messages";
 import { ActionForm, Checkbox, Field, Submit } from "@/components/forms/action-form";
 import { signUp } from "../actions";
 
-export const metadata: Metadata = { title: "Create account", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.auth.createAccount, robots: { index: false } };
+}
 
 export default async function SignUpPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, t } = await resolveLocale(params);

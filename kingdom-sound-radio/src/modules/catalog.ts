@@ -5,10 +5,20 @@ import type { Locale } from "@/lib/i18n/config";
 export type Tr = Partial<Record<Locale, string>>;
 
 export type Category = { id: string; slug: string; name: Tr };
+
+/**
+ * A presenter's public name. Real presenters use their own name (a string);
+ * sample placeholder profiles use their translated role ({en, fr, ht}) so the
+ * preview never shows English placeholder names on French or Creole pages.
+ * Render it with `pick(name, locale)`.
+ */
+export type PresenterName = string | Tr;
+export const presenterNameSql = () =>
+  sql`CASE WHEN pr.is_sample THEN pr.title ELSE to_jsonb(pr.display_name) END`;
 export type PresenterRow = {
   id: string;
   slug: string;
-  display_name: string;
+  display_name: PresenterName;
   title: Tr;
   bio: Tr;
   photo_key: string | null;
@@ -29,7 +39,7 @@ export type ProgramRow = {
   category_slug: string | null;
   category_name: Tr | null;
   cover_key: string | null;
-  presenters: { slug: string; display_name: string }[];
+  presenters: { slug: string; display_name: PresenterName }[];
 };
 export type EpisodeRow = {
   id: string;
@@ -66,7 +76,7 @@ const programSelect = () => sql`
   SELECT p.id, p.slug, p.title, p.summary, p.description, p.languages, p.featured, p.status,
          p.podcast_enabled, p.external_links, p.is_sample,
          c.slug AS category_slug, c.name AS category_name, ma.storage_key AS cover_key,
-         coalesce((SELECT json_agg(json_build_object('slug', pr.slug, 'display_name', pr.display_name) ORDER BY pp.sort)
+         coalesce((SELECT json_agg(json_build_object('slug', pr.slug, 'display_name', ${presenterNameSql()}) ORDER BY pp.sort)
                      FROM program_presenters pp JOIN presenters pr ON pr.id = pp.presenter_id AND pr.published
                     WHERE pp.program_id = p.id), '[]') AS presenters
     FROM programs p
@@ -89,14 +99,14 @@ export async function getProgram(slug: string) {
 
 export async function listPresenters() {
   return sql<PresenterRow[]>`
-    SELECT pr.id, pr.slug, pr.display_name, pr.title, pr.bio, ma.storage_key AS photo_key, pr.is_sample
+    SELECT pr.id, pr.slug, ${presenterNameSql()} AS display_name, pr.title, pr.bio, ma.storage_key AS photo_key, pr.is_sample
       FROM presenters pr LEFT JOIN media_assets ma ON ma.id = pr.photo_asset_id
-     WHERE pr.published ORDER BY pr.display_name`;
+     WHERE pr.published ORDER BY pr.is_sample, pr.display_name`;
 }
 
 export async function getPresenter(slug: string) {
   const rows = await sql<PresenterRow[]>`
-    SELECT pr.id, pr.slug, pr.display_name, pr.title, pr.bio, ma.storage_key AS photo_key, pr.is_sample
+    SELECT pr.id, pr.slug, ${presenterNameSql()} AS display_name, pr.title, pr.bio, ma.storage_key AS photo_key, pr.is_sample
       FROM presenters pr LEFT JOIN media_assets ma ON ma.id = pr.photo_asset_id
      WHERE pr.slug = ${slug} AND pr.published`;
   return rows[0] ?? null;
@@ -121,15 +131,17 @@ const episodeSelect = () => sql`
     LEFT JOIN media_assets a ON a.id = e.audio_asset_id
     LEFT JOIN media_assets pc ON pc.id = p.cover_asset_id`;
 
-export async function latestEpisodes(limit = 6) {
+/** Public episode lists show one language at a time: the visitor's site language. */
+export async function latestEpisodes(language: Locale, limit = 6) {
   return sql<EpisodeRow[]>`${episodeSelect()}
-    WHERE e.status = 'published' AND e.published_at <= now()
+    WHERE e.status = 'published' AND e.published_at <= now() AND e.language = ${language}
     ORDER BY e.published_at DESC LIMIT ${limit}`;
 }
 
-export async function episodesForProgram(programId: string, limit = 50) {
+export async function episodesForProgram(programId: string, limit = 50, language?: Locale) {
   return sql<EpisodeRow[]>`${episodeSelect()}
     WHERE e.program_id = ${programId} AND e.status = 'published' AND e.published_at <= now()
+      ${language ? sql`AND e.language = ${language}` : sql``}
     ORDER BY e.published_at DESC LIMIT ${limit}`;
 }
 
@@ -192,7 +204,7 @@ export async function episodeChapters(episodeId: string) {
 
 export async function relatedEpisodes(ep: EpisodeRow, limit = 4) {
   return sql<EpisodeRow[]>`${episodeSelect()}
-    WHERE e.status = 'published' AND e.published_at <= now() AND e.id <> ${ep.id}
+    WHERE e.status = 'published' AND e.published_at <= now() AND e.id <> ${ep.id} AND e.language = ${ep.language}
       AND (p.slug = ${ep.program_slug} OR e.topics && ${ep.topics}::text[] OR c.slug = ${ep.category_slug})
     ORDER BY (p.slug = ${ep.program_slug}) DESC, e.published_at DESC LIMIT ${limit}`;
 }

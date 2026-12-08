@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { localizedMeta, resolveLocale } from "@/lib/page";
-import { formatDate } from "@/lib/i18n";
+import { formatDate, tagLabel } from "@/lib/i18n";
 import { listArticles } from "@/modules/content";
 import { EmptyState, PageHeader, SampleBadge } from "@/components/ui/blocks";
 
@@ -22,7 +22,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
             {articles.map((a) => (
               <Link key={a.id} href={`/${locale}/news/${a.slug}`} className="card flex flex-col gap-2 p-6 hover:shadow-lift">
                 <div className="flex items-center gap-2">
-                  <span className="eyebrow !text-[10px]">{a.category}</span>
+                  <span className="eyebrow !text-[10px]">{tagLabel(t, a.category)}</span>
                   {a.is_sample && <SampleBadge label={t.common.sample} />}
                 </div>
                 <h2 className="text-lg font-semibold">{a.title}</h2>

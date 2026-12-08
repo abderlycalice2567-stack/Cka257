@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { localizedMeta, resolveLocale } from "@/lib/page";
-import { formatDate } from "@/lib/i18n";
+import { formatDate, tagLabel } from "@/lib/i18n";
 import { intlTags, pick } from "@/lib/i18n/config";
 import { getStation, upcomingEvents } from "@/modules/content";
 import { EmptyState, PageHeader, SampleBadge } from "@/components/ui/blocks";
@@ -29,18 +29,18 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="eyebrow !text-[10px]">{e.kind}</span>
+                  <span className="eyebrow !text-[10px]">{tagLabel(t, e.kind)}</span>
                   {e.is_sample && <SampleBadge label={t.common.sample} />}
                 </div>
                 <h2 className="mt-1 text-xl font-semibold">{pick(e.title, locale)}</h2>
                 <p className="mt-1 text-sm text-muted">
-                  <LocalTime iso={e.starts_at.toISOString()} stationTz={station.timezone} intl={intlTags[locale]} options={{ weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }} showZone /> · {e.location}
+                  <LocalTime iso={e.starts_at.toISOString()} stationTz={station.timezone} intl={intlTags[locale]} options={{ weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }} showZone /> · {e.location || t.common.locationTba}
                 </p>
                 <p className="mt-3 text-sm">{pick(e.description, locale)}</p>
               </div>
               <div>
                 {e.registration_enabled && !full && <EventRegistrationForm locale={locale} t={t} eventId={e.id} />}
-                {e.registration_enabled && full && <p className="text-sm text-muted">Registration is full.</p>}
+                {e.registration_enabled && full && <p className="text-sm text-muted">{t.common.registrationFull}</p>}
               </div>
             </article>
           );

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { localizedMeta, resolveLocale, sp } from "@/lib/page";
 import { pick } from "@/lib/i18n/config";
 import { sql } from "@/lib/db";
-import { searchEpisodes } from "@/modules/catalog";
+import { presenterNameSql, searchEpisodes, type PresenterName } from "@/modules/catalog";
 import { EmptyState, EpisodeCard, PageHeader } from "@/components/ui/blocks";
 import * as I from "@/components/icons";
 import type { Tr } from "@/modules/catalog";
@@ -19,10 +19,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
   const [episodes, programs, articles, presenters] = q
     ? await Promise.all([
-        searchEpisodes({ q, pageSize: 8 }),
+        searchEpisodes({ q, language: locale, pageSize: 8 }),
         sql<{ slug: string; title: Tr }[]>`SELECT slug, title FROM programs WHERE status='published' AND (title::text ILIKE ${like} OR summary::text ILIKE ${like}) LIMIT 8`,
         sql<{ slug: string; title: string }[]>`SELECT slug, title FROM articles WHERE status='published' AND published_at <= now() AND locale=${locale} AND (title ILIKE ${like} OR body ILIKE ${like}) LIMIT 8`,
-        sql<{ slug: string; display_name: string }[]>`SELECT slug, display_name FROM presenters WHERE published AND display_name ILIKE ${like} LIMIT 8`,
+        sql<{ slug: string; display_name: PresenterName }[]>`SELECT pr.slug, ${presenterNameSql()} AS display_name FROM presenters pr WHERE pr.published AND (CASE WHEN pr.is_sample THEN pr.title->>${locale} ELSE pr.display_name END) ILIKE ${like} LIMIT 8`,
       ])
     : [null, [], [], []];
   const none = q && !episodes?.total && !programs.length && !articles.length && !presenters.length;
@@ -46,7 +46,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
         {presenters.length > 0 && (
           <section>
             <h2 className="mb-3 text-lg font-semibold">{t.nav.presenters}</h2>
-            <ul className="flex flex-wrap gap-2">{presenters.map((p) => <li key={p.slug}><Link className="btn-outline btn-sm" href={`/${locale}/presenters/${p.slug}`}>{p.display_name}</Link></li>)}</ul>
+            <ul className="flex flex-wrap gap-2">{presenters.map((p) => <li key={p.slug}><Link className="btn-outline btn-sm" href={`/${locale}/presenters/${p.slug}`}>{pick(p.display_name, locale)}</Link></li>)}</ul>
           </section>
         )}
         {episodes && episodes.items.length > 0 && (

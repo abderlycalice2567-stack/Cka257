@@ -1,0 +1,55 @@
+# Render Blueprint for The Kingdom Sound Radio (production).
+# Code lives in kingdom-sound-radio/. Production never runs the sample seed.
+services:
+  - type: web
+    name: kingdom-sound-radio
+    runtime: docker
+    rootDir: kingdom-sound-radio
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    region: virginia
+    plan: starter # 0.5 CPU / 512 MB; raise if large audio uploads run out of memory
+    healthCheckPath: /api/v1/radio/status
+    preDeployCommand: node scripts/migrate.mjs # applies pending SQL migrations
+    autoDeployTrigger: commit
+    disk:
+      name: media
+      mountPath: /app/data
+      sizeGB: 5
+    domains:
+      - thekingdomsoundradio.com
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kingdom-sound-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true # encrypts admin 2-step secrets; never rotate casually
+      - key: APP_URL
+        value: https://thekingdomsoundradio.com
+      - key: MEDIA_DIR
+        value: /app/data/media
+      - key: ALLOW_INDEXING
+        value: "false" # switch to "true" once real content is in
+      - key: DATABASE_POOL_SIZE
+        value: "5"
+      # Optional integrations, filled in later on the service's Environment page:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: RADIO_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: kingdom-sound-db
+    plan: basic-256mb # paid; the free tier is deleted after 30 days
+    region: virginia
+    databaseName: ksr
+    user: ksr
+    postgresMajorVersion: "16"
+    ipAllowList: [] # private network only; reachable from the web service, not the internet

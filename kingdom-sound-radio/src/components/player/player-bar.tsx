@@ -8,7 +8,7 @@ import { Emblem } from "@/components/site/logo";
 import * as I from "@/components/icons";
 import type { Dictionary } from "@/lib/i18n";
 
-export type PlayerStrings = Dictionary["live"] & { listenLive: string; share: string; copied: string; chapters: string };
+export type PlayerStrings = Dictionary["live"] & { listenLive: string; share: string; copied: string; chapters: string; seek: string; restart: string };
 
 function fmt(t: number) {
   if (!Number.isFinite(t) || t < 0) t = 0;
@@ -124,7 +124,7 @@ export function PlayerBar({ t, locale }: { t: PlayerStrings; locale: string }) {
                   value={Math.floor(p.position)}
                   onChange={(e) => p.seek(Number(e.target.value))}
                   className="w-full accent-[#D4AF37]"
-                  aria-label="Seek"
+                  aria-label={t.seek}
                   aria-valuetext={`${fmt(p.position)} / ${fmt(p.duration)}`}
                 />
                 <div className="mt-1 flex justify-between text-xs tabular-nums text-muted">
@@ -132,7 +132,7 @@ export function PlayerBar({ t, locale }: { t: PlayerStrings; locale: string }) {
                   <span>{fmt(p.duration)}</span>
                 </div>
                 <div className="mt-3 flex items-center justify-center gap-2">
-                  <button type="button" className="btn-ghost h-10 w-10 !p-0" onClick={p.prev} aria-label="Restart"><I.SkipPrev /></button>
+                  <button type="button" className="btn-ghost h-10 w-10 !p-0" onClick={p.prev} aria-label={t.restart}><I.SkipPrev /></button>
                   <button type="button" className="btn-ghost h-10 w-10 !p-0" onClick={() => p.skip(-15)} aria-label={t.back15}><I.Back15 size={24} /></button>
                   <button type="button" className="btn-ghost h-10 w-10 !p-0" onClick={() => p.skip(30)} aria-label={t.fwd30}><I.Fwd30 size={24} /></button>
                   <button type="button" className="btn-ghost h-10 w-10 !p-0" onClick={p.next} disabled={!p.queue.length} aria-label={t.queue}><I.SkipNext /></button>

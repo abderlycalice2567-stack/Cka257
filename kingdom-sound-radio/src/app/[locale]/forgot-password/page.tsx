@@ -4,7 +4,10 @@ import { formMessages } from "@/lib/form-messages";
 import { ActionForm, Field, Submit } from "@/components/forms/action-form";
 import { requestReset } from "../actions";
 
-export const metadata: Metadata = { title: "Reset password", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.auth.forgotTitle, robots: { index: false } };
+}
 
 export default async function ForgotPage({ params }: { params: Promise<{ locale: string }> }) {
   const { t } = await resolveLocale(params);

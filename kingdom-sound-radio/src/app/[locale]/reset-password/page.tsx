@@ -5,7 +5,10 @@ import { formMessages } from "@/lib/form-messages";
 import { ActionForm, Field, Submit } from "@/components/forms/action-form";
 import { resetPassword } from "../actions";
 
-export const metadata: Metadata = { title: "Choose a new password", robots: { index: false }, referrer: "no-referrer" };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { t } = await resolveLocale(params);
+  return { title: t.auth.resetTitle, robots: { index: false }, referrer: "no-referrer" };
+}
 
 export default async function ResetPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale, t } = await resolveLocale(params);

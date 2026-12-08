@@ -1,6 +1,6 @@
 import "server-only";
 import { sql } from "@/lib/db";
-import type { EpisodeRow, ProgramRow, PresenterRow, Tr } from "./catalog";
+import { presenterNameSql, type EpisodeRow, type ProgramRow, type PresenterRow, type Tr } from "./catalog";
 
 export async function userSets(userId: string | undefined) {
   if (!userId) return { reminders: new Set<string>(), follows: new Set<string>(), favorites: new Set<string>() };
@@ -43,7 +43,7 @@ export async function dashboard(userId: string) {
       SELECT p.id, p.slug, p.title FROM follows f JOIN programs p ON p.id = f.target_id
        WHERE f.user_id = ${userId} AND f.target_type = 'program' ORDER BY f.created_at DESC`,
     sql<Pick<PresenterRow, "id" | "slug" | "display_name">[]>`
-      SELECT pr.id, pr.slug, pr.display_name FROM follows f JOIN presenters pr ON pr.id = f.target_id
+      SELECT pr.id, pr.slug, ${presenterNameSql()} AS display_name FROM follows f JOIN presenters pr ON pr.id = f.target_id
        WHERE f.user_id = ${userId} AND f.target_type = 'presenter' ORDER BY f.created_at DESC`,
     sql<{ kind: string; started_at: Date; title: string | null; program_slug: string | null; slug: string | null; program_title: Tr | null }[]>`
       SELECT h.kind, h.started_at, e.title, p.slug AS program_slug, e.slug, p.title AS program_title

@@ -48,7 +48,7 @@ export function NowNext({
                 <p className="mt-1 text-sm text-muted">
                   <LocalTime iso={current.starts_at.toISOString()} stationTz={station.timezone} intl={intl} /> –{" "}
                   <LocalTime iso={current.ends_at.toISOString()} stationTz={station.timezone} intl={intl} />
-                  {current.presenters.length > 0 && <> · {t.common.by} {current.presenters.join(", ")}</>}
+                  {current.presenters.length > 0 && <> · {t.common.by} {current.presenters.map((n) => pick(n, locale)).join(", ")}</>}
                   {current.is_rebroadcast && <> · {t.common.rebroadcast}</>}
                 </p>
               </>
@@ -81,7 +81,7 @@ export function NowNext({
                 </Link>
                 <p className="truncate text-xs text-muted">
                   {o.category_name ? pick(o.category_name, locale) : ""}
-                  {o.presenters.length ? ` · ${o.presenters.join(", ")}` : ""}
+                  {o.presenters.length ? ` · ${o.presenters.map((n) => pick(n, locale)).join(", ")}` : ""}
                 </p>
               </div>
               {i === 0 ? <Countdown iso={o.starts_at.toISOString()} label="⏱" /> : null}

@@ -57,7 +57,7 @@ export function ProgramCard({ p, locale, t }: { p: ProgramRow; locale: Locale; t
         <p className="line-clamp-2 text-sm text-muted">{pick(p.summary, locale)}</p>
         {p.presenters.length > 0 && (
           <p className="mt-auto pt-2 text-xs text-muted">
-            {t.common.by} {p.presenters.map((x) => x.display_name).join(", ")}
+            {t.common.by} {p.presenters.map((x) => pick(x.display_name, locale)).join(", ")}
           </p>
         )}
       </div>
@@ -108,11 +108,11 @@ export function EpisodeCard({ e, locale, t, layout = "card" }: { e: EpisodeRow; 
   );
 }
 
-export function Pagination({ page, total, pageSize, hrefFor, labels }: { page: number; total: number; pageSize: number; hrefFor: (p: number) => string; labels: { next: string; previous: string } }) {
+export function Pagination({ page, total, pageSize, hrefFor, labels }: { page: number; total: number; pageSize: number; hrefFor: (p: number) => string; labels: { next: string; previous: string; nav?: string } }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (pages <= 1) return null;
   return (
-    <nav className="mt-8 flex items-center justify-center gap-3" aria-label="Pagination">
+    <nav className="mt-8 flex items-center justify-center gap-3" aria-label={labels.nav ?? "Pagination"}>
       {page > 1 ? <Link className="btn-outline btn-sm" href={hrefFor(page - 1)}>{labels.previous}</Link> : <span />}
       <span className="text-sm text-muted">{page} / {pages}</span>
       {page < pages ? <Link className="btn-outline btn-sm" href={hrefFor(page + 1)}>{labels.next}</Link> : <span />}

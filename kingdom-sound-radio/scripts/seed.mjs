@@ -51,7 +51,7 @@ async function main() {
     ["testimonies", "Testimonies", "Témoignages", "Temwayaj"],
     ["interviews", "Interviews", "Entretiens", "Entèvyou"],
     ["community", "Community Development", "Développement communautaire", "Devlopman Kominotè"],
-    ["leadership", "Leadership", "Leadership", "Lidèchip"],
+    ["leadership", "Leadership", "Direction", "Lidèchip"],
     ["music", "Christian Music", "Musique chrétienne", "Mizik Kretyen"],
     ["special", "Special Events", "Événements spéciaux", "Evènman Espesyal"],
   ];
@@ -65,11 +65,12 @@ async function main() {
   // Placeholder profiles only — real presenter names, photos and biographies
   // must come from the station.
   const presenters = [
-    ["morning-host", "Morning Host", tr("Morning show host", "Animateur du matin", "Animatè maten")],
-    ["teaching-host", "Bible Teacher", tr("Bible teaching", "Enseignement biblique", "Ansèyman biblik")],
-    ["prayer-host", "Prayer Ministry Lead", tr("Prayer ministry", "Ministère de prière", "Ministè lapriyè")],
-    ["culture-host", "Talk Show Host", tr("Society & culture", "Société et culture", "Sosyete ak kilti")],
-    ["youth-host", "Youth Host", tr("Youth programming", "Programmes jeunesse", "Pwogram jèn")],
+    // For sample profiles the site shows the translated role in place of a name.
+    ["morning-host", "Morning Host", tr("Morning host", "Animateur du matin", "Animatè maten")],
+    ["teaching-host", "Bible Teacher", tr("Bible teacher", "Enseignant biblique", "Pwofesè Bib")],
+    ["prayer-host", "Prayer Ministry Lead", tr("Prayer ministry lead", "Responsable du ministère de prière", "Responsab ministè lapriyè")],
+    ["culture-host", "Talk Show Host", tr("Talk show host", "Animateur de débats", "Animatè emisyon deba")],
+    ["youth-host", "Youth Host", tr("Youth host", "Animateur jeunesse", "Animatè jèn")],
   ];
   const sampleBio = tr(
     "Sample profile. Replace with the presenter's approved name, photograph and biography before launch.",
@@ -86,47 +87,47 @@ async function main() {
   // ------------------------------------------------------------ programs
   const programs = [
     {
-      slug: "morning-light", cat: "worship", host: "morning-host", featured: true, langs: ["en", "fr"],
+      slug: "morning-light", cat: "worship", host: "morning-host", featured: true,
       title: tr("Morning Light", "Lumière du matin", "Limyè Maten"),
       summary: tr("Start the day with worship, scripture and encouragement.", "Commencez la journée avec la louange, la Parole et l'encouragement.", "Kòmanse jounen an ak lwanj, Pawòl la ak ankourajman."),
     },
     {
-      slug: "the-word-today", cat: "bible-study", host: "teaching-host", featured: true, langs: ["en"],
+      slug: "the-word-today", cat: "bible-study", host: "teaching-host", featured: true,
       title: tr("The Word Today", "La Parole aujourd'hui", "Pawòl la Jodi a"),
       summary: tr("Verse-by-verse Bible teaching applied to everyday life.", "Un enseignement biblique verset par verset, appliqué au quotidien.", "Ansèyman biblik vèsè pa vèsè pou lavi chak jou."),
     },
     {
-      slug: "midday-prayer", cat: "prayer", host: "prayer-host", featured: false, langs: ["en", "fr", "ht"],
+      slug: "midday-prayer", cat: "prayer", host: "prayer-host", featured: false,
       title: tr("Midday Prayer", "Prière de midi", "Lapriyè Midi"),
       summary: tr("A daily hour of prayer and intercession for listeners and nations.", "Une heure quotidienne de prière et d'intercession pour les auditeurs et les nations.", "Yon èdtan lapriyè chak jou pou moun k ap koute yo ak nasyon yo."),
     },
     {
-      slug: "kingdom-conversations", cat: "society", host: "culture-host", featured: true, langs: ["en", "fr"],
+      slug: "kingdom-conversations", cat: "society", host: "culture-host", featured: true,
       title: tr("Kingdom Conversations", "Conversations du Royaume", "Konvèsasyon Wayòm nan"),
       summary: tr("Faith-centred discussion on the social and cultural questions of our time.", "Des échanges ancrés dans la foi sur les questions sociales et culturelles de notre temps.", "Diskisyon ki baze sou lafwa sou kesyon sosyal ak kiltirèl tan nou an."),
     },
     {
-      slug: "family-matters", cat: "family", host: "culture-host", featured: false, langs: ["en"],
+      slug: "family-matters", cat: "family", host: "culture-host", featured: false,
       title: tr("Family Matters", "Affaires de famille", "Zafè Fanmi"),
       summary: tr("Practical, biblical conversations for couples and parents.", "Des conversations pratiques et bibliques pour les couples et les parents.", "Konvèsasyon pratik ak biblik pou koup ak paran."),
     },
     {
-      slug: "night-worship", cat: "music", host: "morning-host", featured: false, langs: ["en", "fr", "ht"],
+      slug: "night-worship", cat: "music", host: "morning-host", featured: false,
       title: tr("Night Worship", "Adoration du soir", "Adorasyon Leswa"),
       summary: tr("An evening of uninterrupted praise and worship music.", "Une soirée de louange et d'adoration sans interruption.", "Yon aswè lwanj ak adorasyon san rete."),
     },
     {
-      slug: "next-generation", cat: "youth", host: "youth-host", featured: true, langs: ["en", "fr"],
+      slug: "next-generation", cat: "youth", host: "youth-host", featured: true,
       title: tr("Next Generation", "Nouvelle génération", "Nouvo Jenerasyon"),
       summary: tr("Faith, purpose and real questions from young listeners.", "La foi, la vocation et les vraies questions des jeunes auditeurs.", "Lafwa, objektif ak vrè kesyon jèn yo."),
     },
     {
-      slug: "faith-at-work", cat: "business", host: "teaching-host", featured: false, langs: ["en"],
+      slug: "faith-at-work", cat: "business", host: "teaching-host", featured: false,
       title: tr("Faith at Work", "La foi au travail", "Lafwa nan Travay"),
       summary: tr("Integrity, stewardship and calling in business and careers.", "Intégrité, gestion et vocation dans les affaires et la carrière.", "Entegrite, jesyon ak vokasyon nan biznis ak karyè."),
     },
     {
-      slug: "sunday-service", cat: "evangelism", host: "teaching-host", featured: false, langs: ["en", "fr"],
+      slug: "sunday-service", cat: "evangelism", host: "teaching-host", featured: false,
       title: tr("Sunday Service Broadcast", "Culte du dimanche", "Kilt Dimanch"),
       summary: tr("A weekly broadcast of worship and preaching.", "Une diffusion hebdomadaire de louange et de prédication.", "Yon emisyon chak semèn ak lwanj ak predikasyon."),
     },
@@ -141,7 +142,7 @@ async function main() {
     const [r] = await sql`INSERT INTO programs
       (slug, title, summary, description, category_id, languages, featured, status, podcast_enabled, podcast_author, is_sample)
       VALUES (${p.slug}, ${sql.json(p.title)}, ${sql.json(p.summary)}, ${sql.json(desc)}, ${catId[p.cat]},
-              ${p.langs}, ${p.featured}, 'published', true, 'The Kingdom Sound Radio', true)
+              ${["en", "fr", "ht"]} /* sample programs air in all three languages */, ${p.featured}, 'published', true, 'The Kingdom Sound Radio', true)
       RETURNING id`;
     progId[p.slug] = r.id;
     await sql`INSERT INTO program_presenters (program_id, presenter_id) VALUES (${r.id}, ${presId[p.host]})`;
@@ -189,35 +190,58 @@ async function main() {
 
   // ------------------------------------------------------------ episodes
   const day = 86400000;
+  // Each sample replay exists in English, French and Haitian Creole. Public pages
+  // list only the replays in the visitor's chosen site language.
+  const L3 = (en, fr, ht) => ({ en, fr, ht });
   const eps = [
-    ["the-word-today", "walking-in-faith", "Walking in Faith — Hebrews 11", "en", "published", ["Hebrews 11:1-6"], ["faith"], 2],
-    ["the-word-today", "the-good-shepherd", "The Good Shepherd — Psalm 23", "en", "published", ["Psalm 23"], ["comfort", "trust"], 5],
-    ["kingdom-conversations", "faith-in-difficult-times", "Faith in Difficult Times", "en", "published", ["Romans 8:28"], ["hope", "society"], 3],
-    ["kingdom-conversations", "foi-et-societe", "Foi et société", "fr", "published", ["Matthieu 5:13-16"], ["société"], 7],
-    ["family-matters", "building-a-praying-home", "Building a Praying Home", "en", "published", ["Joshua 24:15"], ["family", "prayer"], 4],
-    ["next-generation", "purpose-and-calling", "Purpose and Calling", "en", "published", ["Jeremiah 29:11"], ["youth", "calling"], 6],
-    ["faith-at-work", "stewardship-in-business", "Stewardship in Business", "en", "published", ["Colossians 3:23"], ["work"], 9],
-    ["midday-prayer", "priere-pour-les-nations", "Prière pour les nations", "fr", "published", ["1 Timothée 2:1-2"], ["prière"], 1],
-    ["morning-light", "new-mercies", "New Mercies Every Morning", "en", "awaiting_review", ["Lamentations 3:22-23"], ["worship"], 0],
-    ["sunday-service", "the-sower", "The Parable of the Sower", "en", "processing", ["Matthew 13:1-23"], ["sermon"], 0],
+    ["the-word-today", L3(["walking-in-faith", "Walking in Faith — Hebrews 11", "Hebrews 11:1-6", "faith"], ["marcher-par-la-foi", "Marcher par la foi — Hébreux 11", "Hébreux 11:1-6", "foi"], ["mache-ak-lafwa", "Mache ak lafwa — Ebre 11", "Ebre 11:1-6", "lafwa"]), "published", 2],
+    ["the-word-today", L3(["the-good-shepherd", "The Good Shepherd — Psalm 23", "Psalm 23", "comfort"], ["le-bon-berger", "Le bon berger — Psaume 23", "Psaume 23", "réconfort"], ["bon-gado-a", "Bon Gadò a — Sòm 23", "Sòm 23", "konfò"]), "published", 5],
+    ["kingdom-conversations", L3(["faith-in-difficult-times", "Faith in Difficult Times", "Romans 8:28", "hope"], ["la-foi-dans-les-temps-difficiles", "La foi dans les temps difficiles", "Romains 8:28", "espérance"], ["lafwa-nan-tan-difisil", "Lafwa nan tan difisil", "Women 8:28", "espwa"]), "published", 3],
+    ["kingdom-conversations", L3(["faith-and-society", "Faith and Society", "Matthew 5:13-16", "society"], ["foi-et-societe", "Foi et société", "Matthieu 5:13-16", "société"], ["lafwa-ak-sosyete", "Lafwa ak sosyete", "Matye 5:13-16", "sosyete"]), "published", 7],
+    ["family-matters", L3(["building-a-praying-home", "Building a Praying Home", "Joshua 24:15", "family"], ["batir-un-foyer-de-priere", "Bâtir un foyer de prière", "Josué 24:15", "famille"], ["bati-yon-kay-lapriye", "Bati yon kay lapriyè", "Jozye 24:15", "fanmi"]), "published", 4],
+    ["next-generation", L3(["purpose-and-calling", "Purpose and Calling", "Jeremiah 29:11", "calling"], ["but-et-vocation", "But et vocation", "Jérémie 29:11", "vocation"], ["objektif-ak-apel", "Objektif ak apèl", "Jeremi 29:11", "apèl"]), "published", 6],
+    ["faith-at-work", L3(["stewardship-in-business", "Stewardship in Business", "Colossians 3:23", "work"], ["la-gestion-fidele-en-affaires", "La gestion fidèle en affaires", "Colossiens 3:23", "travail"], ["bon-jesyon-nan-biznis", "Bon jesyon nan biznis", "Kolosyen 3:23", "travay"]), "published", 9],
+    ["midday-prayer", L3(["prayer-for-the-nations", "Prayer for the Nations", "1 Timothy 2:1-2", "prayer"], ["priere-pour-les-nations", "Prière pour les nations", "1 Timothée 2:1-2", "prière"], ["lapriye-pou-nasyon-yo", "Lapriyè pou nasyon yo", "1 Timote 2:1-2", "lapriyè"]), "published", 1],
+    // Not yet published (visible to staff only), so English-only is fine.
+    ["morning-light", { en: ["new-mercies", "New Mercies Every Morning", "Lamentations 3:22-23", "worship"] }, "awaiting_review", 0],
+    ["sunday-service", { en: ["the-sower", "The Parable of the Sower", "Matthew 13:1-23", "sermon"] }, "processing", 0],
   ];
-  for (const [i, [prog, slug, title, lang, status, refs, topics, ago]] of eps.entries()) {
+  const epText = {
+    en: {
+      description: "Sample episode. The audio is a generated test tone — replace it with the real recording after the rights review.",
+      transcript: "Sample transcript placeholder. Transcripts are generated or uploaded per episode and reviewed before publication.",
+      chapters: ["Opening", "Scripture reading", "Reflection"],
+    },
+    fr: {
+      description: "Épisode d'exemple. L'audio est une tonalité d'essai générée — à remplacer par l'enregistrement réel après vérification des droits.",
+      transcript: "Transcription d'exemple. Les transcriptions sont générées ou téléversées pour chaque épisode et relues avant publication.",
+      chapters: ["Ouverture", "Lecture biblique", "Réflexion"],
+    },
+    ht: {
+      description: "Epizòd egzanp. Odyo a se yon son tès yo jenere — ranplase l ak vrè anrejistreman an apre yo fin verifye dwa yo.",
+      transcript: "Transkripsyon egzanp. Yo jenere oswa telechaje transkripsyon pou chak epizòd epi yo revize l anvan piblikasyon.",
+      chapters: ["Ouvèti", "Lekti Bib la", "Refleksyon"],
+    },
+  };
+  let epNo = 0;
+  for (const [prog, versions, status, ago] of eps) {
     const published = status === "published";
-    const audio = published && audioIds.length ? audioIds[i % audioIds.length] : null;
     const air = new Date(Date.now() - (ago || 1) * day);
-    const description = lang === "fr"
-      ? "Épisode d'exemple. L'audio est une tonalité d'essai générée — à remplacer par l'enregistrement réel après vérification des droits."
-      : "Sample episode. The audio is a generated test tone — replace it with the real recording after the rights review.";
-    const [e] = await sql`INSERT INTO episodes
-      (program_id, number, slug, title, description, language, status, original_air_date, published_at,
-       audio_asset_id, duration_seconds, scripture_refs, topics, rights_confirmed, is_sample, transcript)
-      VALUES (${progId[prog]}, ${i + 1}, ${slug}, ${title}, ${description}, ${lang}, ${status}, ${air},
-              ${published ? air : null}, ${audio}, ${audio ? 75 : null}, ${refs}, ${topics}, ${published}, true,
-              ${published ? "Sample transcript placeholder. Transcripts are generated or uploaded per episode and reviewed before publication." : null})
-      RETURNING id`;
-    if (audio) {
-      await sql`INSERT INTO episode_chapters (episode_id, start_seconds, title) VALUES
-        (${e.id}, 0, 'Opening'), (${e.id}, 25, 'Scripture reading'), (${e.id}, 50, 'Reflection')`;
+    for (const [lang, [slug, title, ref, topic]] of Object.entries(versions)) {
+      const audio = published && audioIds.length ? audioIds[epNo % audioIds.length] : null;
+      const txt = epText[lang];
+      epNo++;
+      const [e] = await sql`INSERT INTO episodes
+        (program_id, number, slug, title, description, language, status, original_air_date, published_at,
+         audio_asset_id, duration_seconds, scripture_refs, topics, rights_confirmed, is_sample, transcript)
+        VALUES (${progId[prog]}, ${epNo}, ${slug}, ${title}, ${txt.description}, ${lang}, ${status}, ${air},
+                ${published ? air : null}, ${audio}, ${audio ? 75 : null}, ${[ref]}, ${[topic]}, ${published}, true,
+                ${published ? txt.transcript : null})
+        RETURNING id`;
+      if (audio) {
+        await sql`INSERT INTO episode_chapters (episode_id, start_seconds, title) VALUES
+          (${e.id}, 0, ${txt.chapters[0]}), (${e.id}, 25, ${txt.chapters[1]}), (${e.id}, 50, ${txt.chapters[2]})`;
+      }
     }
   }
 
@@ -273,31 +297,52 @@ async function main() {
       VALUES (${slug}, ${sql.json(title)},
         ${sql.json(tr("Sample event. Dates, venue and details are placeholders.", "Événement d'exemple. Dates, lieu et détails provisoires.", "Evènman egzanp. Dat, kote ak detay yo pwovizwa."))},
         ${kind}, ${new Date(Date.now() + inDays * day)}, ${new Date(Date.now() + inDays * day + 3 * 3600000)},
-        'Location to be announced', ${reg}, ${reg ? 150 : null}, 'published', true)`;
+        '', ${reg}, ${reg ? 150 : null}, 'published', true)`;
   }
 
   // ------------------------------------------------------------ pages (templates needing owner review)
+  // Each page is written separately in each language (sample copy for the station to review).
   const pages = {
-    about: ["About us", "À propos", "Konsènan nou",
-      "The Kingdom Sound Radio is a socio-evangelical digital broadcasting network sharing the Gospel, strengthening communities and connecting listeners worldwide.\n\n## Listen · Discover · Connect\n\n- **Listen** — continuous live radio, Christian music, prayer and worship.\n- **Discover** — programs, podcasts, previous broadcasts and educational content.\n- **Connect** — faith, community, testimonies and fellowship.\n\n*Sample page — the station's approved story, history and leadership replace this text.*"],
-    mission: ["Mission & vision", "Mission et vision", "Misyon ak vizyon",
-      "## Mission\n\nTo spread the Gospel, promote Christian values and address the social questions facing families and communities.\n\n## Vision\n\nA modern, internationally accessible Christian media network with radio as its foundation.\n\n*Sample page — to be confirmed by station leadership.*"],
-    leadership: ["Leadership", "Direction", "Lidèchip",
-      "Leadership profiles will be published once names, roles and photographs are approved by the station.\n\n*No leadership information has been invented for this preview.*"],
-    faq: ["Frequently asked questions", "Questions fréquentes", "Kesyon yo poze souvan",
-      "## Do I need an account to listen?\n\nNo. Live radio, schedules and public replays are free and open to everyone. An account lets you save episodes, follow programs and resume where you left off.\n\n## Can I listen on my phone?\n\nYes. Open the site in your phone's browser and use \"Add to Home Screen\" to install it like an app.\n\n## How are prayer requests handled?\n\nPrivate requests are only visible to authorised prayer team members. Nothing is published without your choice and moderation.\n\n*Sample answers — to be reviewed by the station.*"],
-    privacy: ["Privacy policy", "Politique de confidentialité", "Politik konfidansyalite",
-      "**Template — requires review by the station and, where appropriate, legal counsel before launch.**\n\n## What we collect\n\n- Account details you provide (name, email, language).\n- Listening activity when you are signed in (favorites, progress, history).\n- Submissions you choose to send (prayer requests, testimonies, contact messages).\n\n## How we protect it\n\nSensitive submissions are restricted to authorised staff and kept only as long as needed. Payments are processed by our payment provider; we never store card numbers.\n\n## Your rights\n\nYou can export your data or delete your account from **Account → Privacy** at any time."],
-    terms: ["Terms and conditions", "Conditions d'utilisation", "Kondisyon itilizasyon",
-      "**Template — requires review by the station and legal counsel before launch.**\n\nBy using this website you agree to use community features respectfully. Content may be moderated. Broadcast content remains the property of its respective rights holders."],
-    accessibility: ["Accessibility statement", "Déclaration d'accessibilité", "Deklarasyon aksesibilite",
-      "We aim to meet WCAG 2.2 level AA. The site supports keyboard navigation, screen readers, reduced motion, light and dark themes, and transcripts where available.\n\nIf you encounter a barrier, please tell us through the contact page.\n\n*Formal accessibility testing has not yet been completed for this preview.*"],
+    about: {
+      en: ["About us", "The Kingdom Sound Radio is a socio-evangelical digital broadcasting network sharing the Gospel, strengthening communities and connecting listeners worldwide.\n\n## Listen · Discover · Connect\n\n- **Listen** — continuous live radio, Christian music, prayer and worship.\n- **Discover** — programs, podcasts, previous broadcasts and educational content.\n- **Connect** — faith, community, testimonies and fellowship.\n\n*Sample page — the station's approved story, history and leadership replace this text.*"],
+      fr: ["À propos", "The Kingdom Sound Radio est un réseau de diffusion numérique socio-évangélique qui partage l'Évangile, fortifie les communautés et relie les auditeurs du monde entier.\n\n## Écouter · Découvrir · Se connecter\n\n- **Écouter** — radio en direct en continu, musique chrétienne, prière et louange.\n- **Découvrir** — émissions, podcasts, rediffusions et contenus éducatifs.\n- **Se connecter** — foi, communauté, témoignages et communion fraternelle.\n\n*Page d'exemple — l'histoire, le parcours et la direction approuvés par la station remplaceront ce texte.*"],
+      ht: ["Konsènan nou", "The Kingdom Sound Radio se yon rezo difizyon dijital sosyo-evanjelik k ap pataje Levanjil la, fòtifye kominote yo epi konekte moun k ap koute toupatou nan lemond.\n\n## Koute · Dekouvri · Konekte\n\n- **Koute** — radyo an dirèk san rete, mizik kretyen, lapriyè ak lwanj.\n- **Dekouvri** — emisyon, podkas, ansyen emisyon ak kontni edikatif.\n- **Konekte** — lafwa, kominote, temwayaj ak fratènite.\n\n*Paj egzanp — istwa, pakou ak lidèchip estasyon an apwouve ap ranplase tèks sa a.*"],
+    },
+    mission: {
+      en: ["Mission & vision", "## Mission\n\nTo spread the Gospel, promote Christian values and address the social questions facing families and communities.\n\n## Vision\n\nA modern, internationally accessible Christian media network with radio as its foundation.\n\n*Sample page — to be confirmed by station leadership.*"],
+      fr: ["Mission et vision", "## Mission\n\nRépandre l'Évangile, promouvoir les valeurs chrétiennes et aborder les questions sociales auxquelles font face les familles et les communautés.\n\n## Vision\n\nUn réseau médiatique chrétien moderne, accessible à l'international, avec la radio pour fondement.\n\n*Page d'exemple — à confirmer par la direction de la station.*"],
+      ht: ["Misyon ak vizyon", "## Misyon\n\nGaye Levanjil la, ankouraje valè kretyen yo epi abòde kesyon sosyal fanmi ak kominote yo ap fè fas.\n\n## Vizyon\n\nYon rezo medya kretyen modèn, moun ka jwenn toupatou nan lemond, ak radyo kòm fondasyon.\n\n*Paj egzanp — lidèchip estasyon an dwe konfime l.*"],
+    },
+    leadership: {
+      en: ["Leadership", "Leadership profiles will be published once names, roles and photographs are approved by the station.\n\n*No leadership information has been invented for this preview.*"],
+      fr: ["Direction", "Les profils de la direction seront publiés une fois les noms, fonctions et photos approuvés par la station.\n\n*Aucune information sur la direction n'a été inventée pour cet aperçu.*"],
+      ht: ["Lidèchip", "N ap pibliye pwofil lidèchip la lè estasyon an fin apwouve non, wòl ak foto yo.\n\n*Nou pa envante okenn enfòmasyon sou lidèchip la pou apèsi sa a.*"],
+    },
+    faq: {
+      en: ["Frequently asked questions", "## Do I need an account to listen?\n\nNo. Live radio, schedules and public replays are free and open to everyone. An account lets you save episodes, follow programs and resume where you left off.\n\n## Can I listen on my phone?\n\nYes. Open the site in your phone's browser and use \"Add to Home Screen\" to install it like an app.\n\n## How are prayer requests handled?\n\nPrivate requests are only visible to authorised prayer team members. Nothing is published without your choice and moderation.\n\n*Sample answers — to be reviewed by the station.*"],
+      fr: ["Questions fréquentes", "## Faut-il un compte pour écouter ?\n\nNon. La radio en direct, la grille des programmes et les rediffusions publiques sont gratuites et ouvertes à tous. Un compte vous permet d'enregistrer des épisodes, de suivre des émissions et de reprendre là où vous vous êtes arrêté.\n\n## Puis-je écouter sur mon téléphone ?\n\nOui. Ouvrez le site dans le navigateur de votre téléphone et utilisez « Ajouter à l'écran d'accueil » pour l'installer comme une application.\n\n## Comment les demandes de prière sont-elles traitées ?\n\nLes demandes privées ne sont visibles que par les membres autorisés de l'équipe de prière. Rien n'est publié sans votre accord et sans modération.\n\n*Réponses d'exemple — à relire par la station.*"],
+      ht: ["Kesyon yo poze souvan", "## Èske m bezwen yon kont pou m koute?\n\nNon. Radyo an dirèk la, pwogram nan ak ansyen emisyon piblik yo gratis epi tout moun ka jwenn yo. Yon kont pèmèt ou anrejistre epizòd, swiv emisyon epi rekòmanse kote ou te rive a.\n\n## Èske m ka koute sou telefòn mwen?\n\nWi. Louvri sit la nan navigatè telefòn ou epi itilize « Ajoute sou ekran akèy » pou enstale l tankou yon aplikasyon.\n\n## Kijan yo trete demann lapriyè yo?\n\nSe sèlman manm ekip lapriyè ki gen otorizasyon ki ka wè demann prive yo. Yo pa pibliye anyen san ou pa chwazi sa epi san moderasyon.\n\n*Repons egzanp — estasyon an dwe revize yo.*"],
+    },
+    privacy: {
+      en: ["Privacy policy", "**Template — requires review by the station and, where appropriate, legal counsel before launch.**\n\n## What we collect\n\n- Account details you provide (name, email, language).\n- Listening activity when you are signed in (favorites, progress, history).\n- Submissions you choose to send (prayer requests, testimonies, contact messages).\n\n## How we protect it\n\nSensitive submissions are restricted to authorised staff and kept only as long as needed. Payments are processed by our payment provider; we never store card numbers.\n\n## Your rights\n\nYou can export your data or delete your account from **Account → Privacy** at any time."],
+      fr: ["Politique de confidentialité", "**Modèle — à faire relire par la station et, le cas échéant, par un conseiller juridique avant le lancement.**\n\n## Ce que nous collectons\n\n- Les informations de compte que vous fournissez (nom, e-mail, langue).\n- Votre activité d'écoute lorsque vous êtes connecté (favoris, progression, historique).\n- Les contenus que vous choisissez d'envoyer (demandes de prière, témoignages, messages).\n\n## Comment nous les protégeons\n\nLes contenus sensibles sont réservés au personnel autorisé et conservés uniquement le temps nécessaire. Les paiements sont traités par notre prestataire de paiement ; nous ne conservons jamais les numéros de carte.\n\n## Vos droits\n\nVous pouvez exporter vos données ou supprimer votre compte à tout moment depuis **Compte → Confidentialité**."],
+      ht: ["Politik konfidansyalite", "**Modèl — estasyon an, epi si sa nesesè yon konseye legal, dwe revize l anvan lansman.**\n\n## Sa nou kolekte\n\n- Enfòmasyon kont ou bay (non, imèl, lang).\n- Aktivite ou kòm moun k ap koute lè ou konekte (favori, pwogrè, istorik).\n- Sa ou chwazi voye (demann lapriyè, temwayaj, mesaj).\n\n## Kijan nou pwoteje yo\n\nSe sèlman anplwaye ki gen otorizasyon ki ka wè enfòmasyon sansib yo, epi nou kenbe yo sèlman pou tan ki nesesè a. Se founisè peman nou an ki trete peman yo; nou pa janm kenbe nimewo kat.\n\n## Dwa ou\n\nOu ka ekspòte done ou oswa efase kont ou nenpòt ki lè nan **Kont → Konfidansyalite**."],
+    },
+    terms: {
+      en: ["Terms and conditions", "**Template — requires review by the station and legal counsel before launch.**\n\nBy using this website you agree to use community features respectfully. Content may be moderated. Broadcast content remains the property of its respective rights holders."],
+      fr: ["Conditions d'utilisation", "**Modèle — à faire relire par la station et un conseiller juridique avant le lancement.**\n\nEn utilisant ce site, vous acceptez d'utiliser les fonctions communautaires avec respect. Les contenus peuvent être modérés. Les contenus diffusés restent la propriété de leurs ayants droit respectifs."],
+      ht: ["Kondisyon itilizasyon", "**Modèl — estasyon an ak yon konseye legal dwe revize l anvan lansman.**\n\nLè ou itilize sit sa a, ou dakò pou w itilize fonksyon kominote yo avèk respè. Yo ka modere kontni yo. Kontni emisyon yo rete pwopriyete moun ki gen dwa sou yo."],
+    },
+    accessibility: {
+      en: ["Accessibility statement", "We aim to meet WCAG 2.2 level AA. The site supports keyboard navigation, screen readers, reduced motion, light and dark themes, and transcripts where available.\n\nIf you encounter a barrier, please tell us through the contact page.\n\n*Formal accessibility testing has not yet been completed for this preview.*"],
+      fr: ["Déclaration d'accessibilité", "Nous visons la conformité WCAG 2.2 niveau AA. Le site prend en charge la navigation au clavier, les lecteurs d'écran, la réduction des animations, les thèmes clair et sombre, ainsi que les transcriptions lorsqu'elles sont disponibles.\n\nSi vous rencontrez un obstacle, signalez-le-nous via la page de contact.\n\n*Les tests d'accessibilité formels n'ont pas encore été réalisés pour cet aperçu.*"],
+      ht: ["Deklarasyon aksesibilite", "Nou vize nivo AA WCAG 2.2. Sit la sipòte navigasyon ak klavye, lektè ekran, mwens animasyon, tèm klè ak tèm fonse, ansanm ak transkripsyon lè yo disponib.\n\nSi ou jwenn yon obstak, tanpri di nou sa nan paj kontak la.\n\n*Nou poko fè tès aksesibilite fòmèl pou apèsi sa a.*"],
+    },
   };
-  for (const [slug, [en, fr, ht, body]] of Object.entries(pages)) {
-    await sql`INSERT INTO pages (slug, locale, title, body, is_sample) VALUES
-      (${slug}, 'en', ${en}, ${body}, true),
-      (${slug}, 'fr', ${fr}, ${"*Traduction française à fournir par la station.*\n\n" + body}, true),
-      (${slug}, 'ht', ${ht}, ${"*Tradiksyon kreyòl la ap vini.*\n\n" + body}, true)`;
+  for (const [slug, byLocale] of Object.entries(pages)) {
+    for (const [locale, [title, body]] of Object.entries(byLocale)) {
+      await sql`INSERT INTO pages (slug, locale, title, body, is_sample) VALUES (${slug}, ${locale}, ${title}, ${body}, true)`;
+    }
   }
 
   await sql`INSERT INTO fundraising_campaigns (slug, title, goal_cents, is_sample)

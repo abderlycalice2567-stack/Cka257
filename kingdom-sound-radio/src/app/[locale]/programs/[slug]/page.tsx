@@ -34,7 +34,7 @@ export default async function ProgramPage({ params }: { params: Params }) {
   const [user, station, episodes, next, rules, siblings] = await Promise.all([
     getCurrentUser(),
     getStation(),
-    episodesForProgram(program.id),
+    episodesForProgram(program.id, 50, locale),
     nextAiring(program.id),
     programRules(program.id),
     program.category_slug ? listPrograms({ category: program.category_slug }) : Promise.resolve([]),
@@ -63,7 +63,7 @@ export default async function ProgramPage({ params }: { params: Params }) {
                 {program.presenters.map((p, i) => (
                   <span key={p.slug}>
                     {i > 0 && ", "}
-                    <Link href={`/${locale}/presenters/${p.slug}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">{p.display_name}</Link>
+                    <Link href={`/${locale}/presenters/${p.slug}`} className="underline decoration-gold/50 underline-offset-4 hover:text-gold">{pick(p.display_name, locale)}</Link>
                   </span>
                 ))}
               </p>

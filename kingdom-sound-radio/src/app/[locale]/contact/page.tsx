@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           {station.contact_email ? (
             <p><a className="link" href={`mailto:${station.contact_email}`}>{station.contact_email}</a></p>
           ) : (
-            <p className="text-muted">Contact details will be published once confirmed by the station.</p>
+            <p className="text-muted">{t.common.contactPending}</p>
           )}
           <p className="text-muted">{t.forms.prayerPrivacy}</p>
         </aside>

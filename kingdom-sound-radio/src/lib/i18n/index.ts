@@ -22,3 +22,9 @@ export function formatDuration(seconds: number | null | undefined) {
   const s = Math.floor(seconds % 60);
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
 }
+
+/** Translates a free-text event type or news category; unknown values are shown as typed. */
+export function tagLabel(t: Dictionary, raw: string | null | undefined) {
+  if (!raw) return "";
+  return (t.tags as Record<string, string>)[raw.trim().toLowerCase()] ?? raw;
+}
