@@ -61,6 +61,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* Components set display; the hidden attribute must still win. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 body {
 	margin: 0;
@@ -144,19 +146,26 @@ button { font: inherit; }
 /* ----------------------------------------------------------------- header */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); backdrop-filter: saturate(140%) blur(8px); }
 .site-header__inner { display: flex; align-items: center; gap: 1.25rem; min-height: 72px; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); flex: none; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); flex: 0 1 auto; min-width: 0; }
 .brand__logo { max-height: 52px; width: auto; }
 .brand__mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--navy); color: var(--gold); }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand__name { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; }
-.brand__tag { font-size: .7rem; color: var(--muted); letter-spacing: .02em; }
+.brand__tag { display: none; font-size: .7rem; color: var(--muted); letter-spacing: .02em; }
+.brand__text { min-width: 0; }
+.brand__name { white-space: nowrap; }
+/* Tagline only where there is room: tablets, before the desktop menu appears. */
+@media (min-width: 720px) and (max-width: 1119px) { .brand__tag { display: block; } }
+@media (min-width: 1120px) { .brand { flex: none; } }
 .nav__list, .footer-nav__list { list-style: none; margin: 0; padding: 0; }
 .nav--desktop { margin-left: auto; display: none; }
 .nav--desktop .nav__list { display: flex; gap: .15rem; }
-.nav--desktop a { display: block; padding: .5rem .7rem; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .94rem; color: var(--ink); }
+.nav--desktop a { display: block; white-space: nowrap; padding: .5rem .7rem; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: .94rem; color: var(--ink); }
 .nav--desktop a:hover { background: var(--ivory); color: var(--navy); }
 .nav--desktop a[aria-current="page"], .nav--desktop .current-menu-item > a { color: var(--navy); background: var(--ivory-200); font-weight: 600; }
 .site-header__actions { margin-left: auto; display: flex; align-items: center; gap: .35rem; }
+.site-header__live { white-space: nowrap; }
+@media (min-width: 1120px) and (max-width: 1279px) { .nav--desktop a { padding: .5rem .5rem; font-size: .9rem; } }
 .site-header__live span { display: none; }
 .mobile-menu { border-top: 1px solid var(--line); background: var(--white); padding: .5rem 1.25rem 1.25rem; max-height: calc(100vh - 72px - var(--player-h)); overflow-y: auto; }
 .nav--mobile a { display: block; padding: .85rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 1.05rem; color: var(--navy); }
@@ -164,6 +173,7 @@ button { font: inherit; }
 .menu-toggle[aria-expanded="true"] { background: var(--ivory-200); }
 
 @media (min-width: 560px) { .site-header__live span { display: inline; } }
+@media (min-width: 1120px) and (max-width: 1279px) { .site-header__live span { display: none; } }
 @media (min-width: 1120px) {
 	.nav--desktop { display: block; }
 	.site-header__actions { margin-left: 0; }
@@ -505,7 +515,6 @@ a.theme:hover { border-color: var(--gold); box-shadow: var(--shadow); color: var
 .player__icon-pause, .player__icon-mute { display: none; }
 [aria-pressed="true"] > .player__icon-play, [aria-pressed="true"] > .player__icon-vol { display: none; }
 [aria-pressed="true"] > .player__icon-pause, [aria-pressed="true"] > .player__icon-mute { display: inline-flex; }
-.player__icon-play, .player__icon-pause { display: inline-flex; }
 .player__retry { color: var(--gold-300); }
 .player[data-state="error"] .player__status, .player[data-state="offline"] .player__status { color: #ffb4b4; }
 

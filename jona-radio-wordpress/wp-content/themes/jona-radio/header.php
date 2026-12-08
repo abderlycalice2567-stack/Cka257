@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 			</nav>
 			<div class="site-header__actions">
 				<a class="icon-btn" href="<?php echo esc_url( home_url( '/recherche/' ) ); ?>"><?php echo jona_icon( 'search' ); // phpcs:ignore ?><span class="sr-only"><?php esc_html_e( 'Rechercher', 'jona-radio' ); ?></span></a>
-				<button type="button" class="btn btn--gold btn--sm site-header__live" data-jona-play>
+				<button type="button" class="btn btn--gold btn--sm site-header__live" data-jona-play aria-label="<?php esc_attr_e( 'Écouter en direct', 'jona-radio' ); ?>">
 					<?php echo jona_icon( 'play' ); // phpcs:ignore ?><span><?php esc_html_e( 'Écouter en direct', 'jona-radio' ); ?></span>
 				</button>
 				<button type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
