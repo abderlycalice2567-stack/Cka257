@@ -37,6 +37,16 @@ You only see the sections your role allows.
 - **Users & roles** — add/remove roles, suspend accounts, reset 2-step. Role changes sign the person out so new access applies immediately.
 - **Audit log** — who did what and when.
 
+## Station identity (About, Contact and homepage)
+
+Admin → Broadcasting → **Station settings → Station identity** holds the station's mission, objective, guiding principles, genre/format, the person responsible (name and title), public address and phone. Each text field has English, French and Kreyòl boxes; a language left empty falls back to English.
+
+- These feed the **About** page (`/about`), the **Contact** page, the homepage hero (mission) and the slim contact/social bar above the header.
+- Anything left empty is simply not shown — the site never displays placeholder identity text.
+- An optional longer story can be added as the editable page **about** (Admin → Content → Pages); it appears on the About page under the identity cards.
+- Social links (Facebook, Instagram, YouTube, …) are managed in Admin → Integrations and appear in the header bar, footer and Contact page only after they are enabled **and** marked as tested.
+- Footer links to Privacy, Terms, Accessibility and FAQ appear automatically once those pages are written.
+
 ## Presenter quick guide
 - You receive streamer credentials from the station (AzuraCast). Connect your broadcasting software to the server/port/mount given to you, using your own username and password — never share them.
 - If you disconnect, AutoDJ/fallback continues automatically.

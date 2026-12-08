@@ -2,18 +2,18 @@ import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { pick } from "@/lib/i18n/config";
-import { getStation, visiblePlatforms } from "@/modules/content";
+import { existingPageSlugs, getStation, visiblePlatforms } from "@/modules/content";
 import { Logo } from "./logo";
 import { NewsletterForm } from "@/components/forms/public-forms";
 import * as I from "@/components/icons";
 
 export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const [station, platforms] = await Promise.all([getStation(), visiblePlatforms()]);
+  const [station, platforms, pages] = await Promise.all([getStation(), visiblePlatforms(), existingPageSlugs()]);
   const L = (p: string) => `/${locale}${p}`;
   const cols = [
     { title: t.nav.live, links: [[L("/live"), t.nav.live], [L("/schedule"), t.nav.schedule], [L("/programs"), t.nav.programs], [L("/podcasts"), t.nav.podcasts], [L("/presenters"), t.nav.presenters]] },
     { title: t.nav.community, links: [[L("/community"), t.nav.community], [L("/prayer"), t.nav.prayer], [L("/testimonies"), t.nav.testimonies], [L("/devotionals"), t.nav.devotionals], [L("/events"), t.nav.events], [L("/news"), t.nav.news]] },
-    { title: t.nav.about, links: [[L("/about"), t.nav.about], [L("/mission"), t.nav.mission], [L("/leadership"), t.nav.leadership], [L("/support"), t.nav.support], [L("/contact"), t.nav.contact], [L("/faq"), t.nav.faq]] },
+    { title: t.nav.about, links: [[L("/about"), t.nav.about], [L(pages.has("mission") ? "/mission" : "/about#mission"), t.nav.mission], [L(pages.has("leadership") ? "/leadership" : "/about#leadership"), t.nav.leadership], [L("/support"), t.nav.support], [L("/contact"), t.nav.contact], ...(pages.has("faq") ? [[L("/faq"), t.nav.faq]] : [])] },
   ];
   const social = platforms.filter((p) => p.kind === "social");
   const listen = platforms.filter((p) => p.kind !== "social");
@@ -51,9 +51,11 @@ export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="container flex flex-col gap-3 border-t border-line py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
         <p>© {new Date().getFullYear()} {station.name}</p>
         <ul className="flex flex-wrap gap-4">
-          <li><Link href={L("/privacy")} className="hover:text-accent">{t.nav.privacy}</Link></li>
-          <li><Link href={L("/terms")} className="hover:text-accent">{t.nav.terms}</Link></li>
-          <li><Link href={L("/accessibility")} className="hover:text-accent">{t.nav.accessibility}</Link></li>
+          {([["privacy", t.nav.privacy], ["terms", t.nav.terms], ["accessibility", t.nav.accessibility]] as const)
+            .filter(([slug]) => pages.has(slug))
+            .map(([slug, label]) => (
+              <li key={slug}><Link href={L(`/${slug}`)} className="hover:text-accent">{label}</Link></li>
+            ))}
           <li><a href="/feeds/podcasts.xml" className="inline-flex items-center gap-1 hover:text-accent"><I.Rss size={12} /> RSS</a></li>
         </ul>
       </div>

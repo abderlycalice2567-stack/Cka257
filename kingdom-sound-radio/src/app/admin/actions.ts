@@ -6,7 +6,7 @@ import { sql } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
 import { back, bool, int, isCheckViolation, isUniqueViolation, optStr, slugify, SLUG, str, tr, UUID } from "@/lib/admin";
-import { clientIp, getCurrentUser, markSessionMfaVerified, requirePermission } from "@/lib/auth/session";
+import { clientIp, getCurrentUser, markSessionMfaVerified, requirePermission, can } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/auth/permissions";
 import { decryptSecret, encryptSecret, newTotpSecret, verifyTotp } from "@/lib/auth/totp";
 import { probeDuration, removeKey, saveUpload } from "@/lib/media/storage";
@@ -48,7 +48,10 @@ export async function verifyMfa(fd: FormData) {
     await audit(u.id, "auth.mfa_failed", "user", u.id, { ip: await clientIp() });
     back("/admin/mfa", "error", "Invalid or already-used code.");
   }
-  await sql`UPDATE users SET totp_last_step = ${step} WHERE id = ${u.id}`;
+  // Conditional update: two simultaneous submissions of the same code can't both succeed.
+  const claimed = await sql`UPDATE users SET totp_last_step = ${step}
+                             WHERE id = ${u.id} AND (totp_last_step IS NULL OR totp_last_step < ${step}) RETURNING id`;
+  if (!claimed.length) back("/admin/mfa", "error", "Invalid or already-used code.");
   await markSessionMfaVerified(u.sessionId);
   await audit(u.id, "auth.mfa_verified", "user", u.id);
   redirect("/admin");
@@ -65,8 +68,14 @@ export async function saveStation(fd: FormData) {
   }
   const email = optStr(fd, "contact_email", 254);
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) back("/admin/station", "error", "Invalid contact email");
+  const phone = optStr(fd, "phone", 40);
+  if (phone && !/^\+?[0-9 ().-]{6,40}$/.test(phone)) back("/admin/station", "error", "Invalid phone number");
   await sql`UPDATE stations SET name = ${str(fd, "name", 120) || "The Kingdom Sound Radio"}, timezone = ${tz},
-            contact_email = ${email}, tagline = ${sql.json(tr(fd, "tagline", 200))}, updated_at = now()`;
+            contact_email = ${email}, tagline = ${sql.json(tr(fd, "tagline", 200))},
+            mission = ${sql.json(tr(fd, "mission", 1500))}, objective = ${sql.json(tr(fd, "objective", 1500))},
+            guiding_principles = ${sql.json(tr(fd, "guiding_principles", 1500))}, genre = ${sql.json(tr(fd, "genre", 300))},
+            leader_name = ${optStr(fd, "leader_name", 120)}, leader_title = ${sql.json(tr(fd, "leader_title", 120))},
+            address = ${optStr(fd, "address", 300)}, phone = ${phone}, updated_at = now()`;
   await sql`SELECT materialize_occurrences(NULL, 21)`;
   await audit(u.id, "station.update", "station", null, { timezone: tz });
   revalidatePath("/", "layout");
@@ -403,6 +412,15 @@ export async function saveEpisode(fd: FormData) {
   const slug = str(fd, "slug") ? slugify(str(fd, "slug")) : slugify(title);
   const language = LANGS.includes(str(fd, "language")) ? str(fd, "language") : "en";
   const list = (k: string) => str(fd, k, 1000).split(",").map((s) => s.trim()).filter(Boolean).slice(0, 20);
+  if (id && UUID.test(id) && !can(u, "episodes.publish")) {
+    // Replacing audio or moving a live episode would bypass the rights review, so only publishers may do it.
+    const [cur] = await sql<{ status: string; program_id: string }[]>`SELECT status, program_id FROM episodes WHERE id = ${id}`;
+    const live = cur && ["published", "approved"].includes(cur.status);
+    const newAudio = fd.get("audio") instanceof File && (fd.get("audio") as File).size > 0;
+    if (live && (newAudio || cur.program_id !== programId)) {
+      back(path, "error", "This episode is approved or published. Ask a publisher to replace its audio or move it, or send it back to review first.");
+    }
+  }
   let audioId: string | null = null;
   try {
     audioId = await uploadFrom(fd, "audio", "audio", u.id);

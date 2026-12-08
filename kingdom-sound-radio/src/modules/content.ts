@@ -3,13 +3,28 @@ import { sql } from "@/lib/db";
 import type { Locale } from "@/lib/i18n/config";
 import type { Tr } from "./catalog";
 
-export type Station = { id: string; name: string; tagline: Tr; timezone: string; contact_email: string | null };
+export type Station = {
+  id: string; name: string; tagline: Tr; timezone: string; contact_email: string | null;
+  mission: Tr; objective: Tr; guiding_principles: Tr; genre: Tr;
+  leader_name: string | null; leader_title: Tr; address: string | null; phone: string | null;
+};
 export type Stream = { id: string; label: string; url: string; bitrate_kbps: number; format: string; is_default: boolean };
 export type Platform = { key: string; name: string; kind: string; url: string | null; identifier: string | null };
 
 export async function getStation(): Promise<Station> {
-  const rows = await sql<Station[]>`SELECT id, name, tagline, timezone, contact_email FROM stations ORDER BY created_at LIMIT 1`;
-  return rows[0] ?? { id: "", name: "The Kingdom Sound Radio", tagline: {}, timezone: "America/New_York", contact_email: null };
+  const rows = await sql<Station[]>`SELECT id, name, tagline, timezone, contact_email, mission, objective, guiding_principles, genre,
+                                            leader_name, leader_title, address, phone
+                                       FROM stations ORDER BY created_at LIMIT 1`;
+  return rows[0] ?? {
+    id: "", name: "The Kingdom Sound Radio", tagline: {}, timezone: "America/New_York", contact_email: null,
+    mission: {}, objective: {}, guiding_principles: {}, genre: {}, leader_name: null, leader_title: {}, address: null, phone: null,
+  };
+}
+
+/** Slugs of editable pages that actually exist, so navigation never links to a missing page. */
+export async function existingPageSlugs(): Promise<Set<string>> {
+  const rows = await sql<{ slug: string }[]>`SELECT DISTINCT slug FROM pages`;
+  return new Set(rows.map((r) => r.slug));
 }
 
 export async function getStreams() {

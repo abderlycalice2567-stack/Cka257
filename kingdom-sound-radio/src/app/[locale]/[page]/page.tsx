@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { localizedMeta, resolveLocale } from "@/lib/page";
 import { isLocale } from "@/lib/i18n/config";
 import { getPage } from "@/modules/content";
@@ -7,7 +7,9 @@ import { Markdown } from "@/lib/markdown";
 import { PageHeader, SampleBadge } from "@/components/ui/blocks";
 
 /** Editable pages managed in Admin → Content → Pages. */
-const CMS_PAGES = ["about", "mission", "leadership", "faq", "privacy", "terms", "accessibility"] as const;
+const CMS_PAGES = ["mission", "leadership", "faq", "privacy", "terms", "accessibility"] as const;
+/** Without their own editable page, these fall back to the matching About section. */
+const ABOUT_FALLBACK: Record<string, string> = { mission: "#mission", leadership: "#leadership" };
 
 type Params = Promise<{ locale: string; page: string }>;
 
@@ -23,7 +25,10 @@ export default async function CmsPage({ params }: { params: Params }) {
   const { page } = await params;
   if (!(CMS_PAGES as readonly string[]).includes(page)) notFound();
   const p = await getPage(page, locale);
-  if (!p) notFound();
+  if (!p) {
+    if (ABOUT_FALLBACK[page]) permanentRedirect(`/${locale}/about${ABOUT_FALLBACK[page]}`);
+    notFound();
+  }
   return (
     <>
       <PageHeader eyebrow={t.nav.about} title={p.title} />

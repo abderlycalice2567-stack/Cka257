@@ -20,7 +20,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
     else {
       const lm = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(tok);
       const href = lm?.[2] ?? "";
-      const safe = /^(https:\/\/|\/|mailto:)/.test(href);
+      const safe = /^(https:\/\/|\/(?![\/\\])|mailto:)/.test(href);
       nodes.push(
         safe ? (
           <a key={key} href={href} className="underline underline-offset-2" {...(href.startsWith("https://") ? { rel: "noopener noreferrer", target: "_blank" } : {})}>

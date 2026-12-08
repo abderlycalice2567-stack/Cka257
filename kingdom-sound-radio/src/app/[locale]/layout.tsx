@@ -14,6 +14,7 @@ import { ListenLiveButton, LiveIndicator } from "@/components/player/controls";
 import { BottomNav, LocaleSwitcher, MobileMenu, NavLink, ThemeToggle } from "@/components/site/client-controls";
 import { Logo } from "@/components/site/logo";
 import { Footer } from "@/components/site/footer";
+import { TopBar } from "@/components/site/top-bar";
 import * as I from "@/components/icons";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
@@ -83,6 +84,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {t.nav.skip}
         </a>
         <PlayerProvider streams={streams.map((s) => ({ id: s.id, label: s.label, url: s.url, bitrate_kbps: s.bitrate_kbps }))} locale={locale} signedIn={!!user}>
+          <TopBar t={t} />
           <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/90 backdrop-blur">
             <div className="container flex h-16 items-center gap-3">
               <Link href={L("")} className="shrink-0" aria-label={t.common.homeLink}>

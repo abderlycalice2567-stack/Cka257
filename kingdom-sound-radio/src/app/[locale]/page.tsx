@@ -48,6 +48,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="order-2 lg:order-1">
             <h1 className="text-4xl font-bold leading-[1.05] md:text-6xl">{t.home.heroTitle}</h1>
             <p className="mt-5 max-w-xl text-base text-ivory/75 md:text-lg">{t.home.heroBody}</p>
+            {pick(station.mission, locale) && (
+              <p className="mt-4 max-w-xl border-l-2 border-gold/70 pl-4 text-sm text-ivory/80">
+                <span className="font-semibold text-gold">{t.about.mission}. </span>
+                {pick(station.mission, locale)}{" "}
+                <Link href={L("/about")} className="whitespace-nowrap underline decoration-gold/50 underline-offset-2 hover:text-gold">{t.about.title}</Link>
+              </p>
+            )}
             <div className="mt-8 flex flex-wrap gap-3">
               <ListenLiveButton label={t.common.listenLive} stopLabel={t.live.stop} className="btn-live !px-6 !py-3 !text-base" />
               <Link href={L("/programs")} className="btn !border !border-ivory/25 !px-6 !py-3 !text-base text-ivory hover:!border-gold">

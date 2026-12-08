@@ -7,7 +7,8 @@ export async function GET() {
   const u = await getCurrentUser();
   if (!u) return apiError(401, "unauthenticated", "Sign in required");
   const items = await sql`SELECT f.episode_id, e.title, p.slug AS program_slug, e.slug, f.created_at
-                            FROM favorites f JOIN episodes e ON e.id = f.episode_id JOIN programs p ON p.id = e.program_id
+                            FROM favorites f JOIN episodes e ON e.id = f.episode_id AND e.status = 'published'
+                            JOIN programs p ON p.id = e.program_id AND p.status = 'published'
                            WHERE f.user_id = ${u.id} ORDER BY f.created_at DESC`;
   return json({ items });
 }

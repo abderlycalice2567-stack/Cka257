@@ -82,6 +82,22 @@ export default async function StationPage({ searchParams }: { searchParams: Prom
               <Input name="contact_email" label="Public contact email" type="email" defaultValue={station.contact_email} />
             </div>
             <TrFields name="tagline" label="Tagline" value={station.tagline} />
+            <div className="border-t border-line pt-4">
+              <p className="text-sm font-semibold">Station identity</p>
+              <p className="mb-3 text-xs text-muted">Shown on the About page, the Contact page and the homepage. Leave a field empty to hide it — nothing is shown until the station confirms it.</p>
+              <div className="space-y-4">
+                <TrFields name="mission" label="Mission" value={station.mission} textarea />
+                <TrFields name="objective" label="Objective" value={station.objective} textarea />
+                <TrFields name="guiding_principles" label="Guiding principles (editorial line)" value={station.guiding_principles} textarea />
+                <TrFields name="genre" label="Genre / format (e.g. preaching, teaching, gospel music)" value={station.genre} />
+                <div className="grid gap-3 md:grid-cols-3">
+                  <Input name="leader_name" label="Leader / person responsible" defaultValue={station.leader_name} />
+                  <Input name="phone" label="Public phone" type="tel" defaultValue={station.phone} placeholder="+1 555 123 4567" />
+                  <Input name="address" label="Public address" defaultValue={station.address} />
+                </div>
+                <TrFields name="leader_title" label="Leader's title" value={station.leader_title} />
+              </div>
+            </div>
             <button className="btn-gold btn-sm" type="submit">Save settings</button>
           </form>
         </Panel>

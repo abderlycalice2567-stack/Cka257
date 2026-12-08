@@ -34,7 +34,7 @@ export async function occurrencesBetween(from: Date, to: Date, opts: { includeCa
            p.id AS program_id, p.slug AS program_slug, p.title AS program_title, p.languages,
            c.slug AS category_slug, c.name AS category_name,
            coalesce((SELECT jsonb_agg(${presenterNameSql()} ORDER BY pp.sort) FROM program_presenters pp
-                      JOIN presenters pr ON pr.id = pp.presenter_id WHERE pp.program_id = p.id), '[]'::jsonb) AS presenters
+                      JOIN presenters pr ON pr.id = pp.presenter_id AND pr.published WHERE pp.program_id = p.id), '[]'::jsonb) AS presenters
       FROM broadcast_occurrences o
       JOIN programs p ON p.id = o.program_id AND p.status = 'published'
       LEFT JOIN categories c ON c.id = p.category_id

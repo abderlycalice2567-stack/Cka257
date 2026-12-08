@@ -3,6 +3,7 @@ import { localizedMeta, resolveLocale } from "@/lib/page";
 import { getStation } from "@/modules/content";
 import { PageHeader } from "@/components/ui/blocks";
 import { ContactForm } from "@/components/forms/public-forms";
+import { StationContact } from "@/components/site/station-contact";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale, t } = await resolveLocale(params);
@@ -19,14 +20,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <section className="card p-6 md:p-8">
           <ContactForm locale={locale} t={t} />
         </section>
-        <aside className="card h-fit space-y-3 p-6 text-sm">
-          <p className="font-semibold">{station.name}</p>
-          {station.contact_email ? (
-            <p><a className="link" href={`mailto:${station.contact_email}`}>{station.contact_email}</a></p>
-          ) : (
-            <p className="text-muted">{t.common.contactPending}</p>
-          )}
-          <p className="text-muted">{t.forms.prayerPrivacy}</p>
+        <aside className="card h-fit space-y-4 p-6">
+          <StationContact station={station} locale={locale} t={t} />
+          <p className="text-xs text-muted">{t.forms.prayerPrivacy}</p>
         </aside>
       </div>
     </>

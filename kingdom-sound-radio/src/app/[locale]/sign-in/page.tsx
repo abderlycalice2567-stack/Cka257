@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { resolveLocale, sp } from "@/lib/page";
@@ -16,7 +17,7 @@ export default async function SignInPage({ params, searchParams }: { params: Pro
   const { locale, t } = await resolveLocale(params);
   const q = await searchParams;
   const next = sp(q.next) ?? "";
-  if (await getCurrentUser()) redirect(next.startsWith("/") && !next.startsWith("//") ? next : `/${locale}/account`);
+  if (await getCurrentUser()) redirect(safeRedirectPath(next, `/${locale}/account`));
   return (
     <div className="container flex justify-center py-16">
       <div className="card w-full max-w-md p-8">

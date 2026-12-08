@@ -115,3 +115,14 @@ describe("CSP and rate limiting", () => {
     expect(rateLimit("other", 5, 60000, now).ok).toBe(true);
   });
 });
+
+describe("safeRedirectPath", async () => {
+  const { safeRedirectPath } = await import("@/lib/safe-redirect");
+  it("keeps same-site paths", () => {
+    expect(safeRedirectPath("/fr/account?tab=1#x", "/en")).toBe("/fr/account?tab=1#x");
+  });
+  it.each(["//evil.com", "/\\evil.com", "/\t/evil.com", "/.//evil.com", "https://evil.com", "javascript:alert(1)", "", null, 42])(
+    "refuses %j",
+    (v) => expect(safeRedirectPath(v, "/en/account")).toBe("/en/account"),
+  );
+});

@@ -42,3 +42,18 @@ Status key: **✅ built & tested** · **🟡 built, needs station account/config
 | 36 | Source code and documentation are delivered | ✅ | This repository. |
 
 Also not built yet from the wider brief: native mobile apps, live chat/polls/song requests, audio/video testimony uploads, volunteer/guest applications, membership tiers, advertising scheduling, AI features, video library, Smart TV/speaker apps, analytics dashboards beyond the admin dashboard.
+
+## Go-live phases and sign-off
+
+Adapted from the phased plan in the Jona Radio project brief. The site is technically online at https://thekingdomsoundradio.com (search engines blocked), so these phases govern the **public announcement**, not the deployment.
+
+| Phase | What happens | Deliverable | Signed off by |
+|---|---|---|---|
+| 1. Identity | Station name, tagline, mission, objective, guiding principles, genre, person responsible, address, phone, email and social accounts confirmed | Admin → Broadcasting → Station identity filled in | Station's designated responsible person |
+| 2. Design | Logo and colours approved on the live site (homepage, live page, mobile) | Written approval | Same |
+| 3. Content | Real programs, weekly schedule, presenters (approved photos and bios), first teachings/articles and upcoming events entered; About, Privacy, Terms and FAQ pages written | Content published in the admin | Same |
+| 4. Test | Live stream on desktop and phones, mobile layout, every link, forms, sign-up, giving (if enabled) | Test report (`npm run test:e2e` output + manual checks) | Agency |
+| 5. Training | Hands-on session for staff: publishing episodes, editing the schedule, moderating prayer/testimonies, 2-step sign-in | Session held; `docs/ADMIN-MANUAL.md` handed over | Agency + station |
+| 6. Announcement | `ALLOW_INDEXING=true` on Render, Search Console + sitemap submitted, social announcement | Site public and indexed | Station's designated responsible person |
+
+**Governance:** every content, design and go-live approval goes through one person designated by the station. Record that person's name here: ____________________.

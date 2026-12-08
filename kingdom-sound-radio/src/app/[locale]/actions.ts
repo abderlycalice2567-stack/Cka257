@@ -1,5 +1,6 @@
 "use server";
 
+import { safeRedirectPath } from "@/lib/safe-redirect";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { sql } from "@/lib/db";
@@ -103,12 +104,16 @@ export async function registerForEvent(_: FormState, fd: FormData): Promise<Form
   const r = eventRegistrationSchema.safeParse(formObject(fd));
   if (!r.success) return { error: "invalid", fields: fieldErrors(r.error) };
   const user = await getCurrentUser();
-  const rows = await sql<{ id: string }[]>`
-    INSERT INTO event_registrations (event_id, user_id, name, email)
-    SELECT e.id, ${user?.id ?? null}, ${r.data.name}, ${r.data.email} FROM events e
-     WHERE e.id = ${r.data.event_id} AND e.status = 'published' AND e.registration_enabled
-       AND (e.capacity IS NULL OR (SELECT count(*) FROM event_registrations x WHERE x.event_id = e.id) < e.capacity)
-    ON CONFLICT (event_id, email) DO NOTHING RETURNING id`;
+  // Lock the event row so simultaneous sign-ups can't exceed capacity.
+  const rows = await sql.begin(async (tx) => {
+    await tx`SELECT id FROM events WHERE id = ${r.data.event_id} FOR UPDATE`;
+    return tx<{ id: string }[]>`
+      INSERT INTO event_registrations (event_id, user_id, name, email)
+      SELECT e.id, ${user?.id ?? null}, ${r.data.name}, ${r.data.email} FROM events e
+       WHERE e.id = ${r.data.event_id} AND e.status = 'published' AND e.registration_enabled
+         AND (e.capacity IS NULL OR (SELECT count(*) FROM event_registrations x WHERE x.event_id = e.id) < e.capacity)
+      ON CONFLICT (event_id, email) DO NOTHING RETURNING id`;
+  });
   if (!rows.length) {
     const dup = await sql`SELECT 1 FROM event_registrations WHERE event_id = ${r.data.event_id} AND email = ${r.data.email}`;
     if (!dup.length) return { error: "invalid", message: "closed" };
@@ -118,8 +123,7 @@ export async function registerForEvent(_: FormState, fd: FormData): Promise<Form
 
 // ------------------------------------------------------------------ auth
 function safeNext(next: unknown, locale: string) {
-  const n = typeof next === "string" ? next : "";
-  return n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/\\") ? n : `/${locale}/account`;
+  return safeRedirectPath(next, `/${locale}/account`);
 }
 
 export async function signUp(_: FormState, fd: FormData): Promise<FormState> {
@@ -166,6 +170,8 @@ export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
   if (await limited("signin", 8, 5 * 60_000)) return { error: "rate" };
   const r = signInSchema.safeParse(formObject(fd));
   if (!r.success) return { error: "auth" };
+  // Per-account limit as well as per-IP, so rotating addresses can't brute-force one account.
+  if (!rateLimit(`signin-acct:${r.data.email.toLowerCase()}`, 10, 15 * 60_000).ok) return { error: "rate" };
   const rows = await sql<{ id: string; password_hash: string; locale: string }[]>`
     SELECT id, password_hash, locale FROM users WHERE email = ${r.data.email} AND status = 'active'`;
   const u = rows[0];
@@ -196,11 +202,12 @@ export async function requestReset(_: FormState, fd: FormData): Promise<FormStat
     const token = newToken();
     await sql`INSERT INTO email_tokens (token_hash, user_id, purpose, expires_at)
               VALUES (${hashToken(token)}, ${u.id}, 'reset', now() + interval '1 hour')`;
-    await sendMail({
+    // Not awaited: response time must not reveal whether the account exists.
+    void sendMail({
       to: r.data.email,
       subject: "Reset your password — The Kingdom Sound Radio",
       text: `Use this link to choose a new password (valid for 1 hour):\n\n${env.appUrl}/${u.locale}/reset-password?token=${token}\n\nIf you didn't ask for this, you can ignore this email.`,
-    });
+    }).catch((e) => console.error("reset email failed", e));
   }
   // Same response whether or not the account exists (no account enumeration).
   return { ok: true };

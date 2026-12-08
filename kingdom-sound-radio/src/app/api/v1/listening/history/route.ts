@@ -11,7 +11,13 @@ export async function POST(req: Request) {
   if (!user) return apiError(401, "unauthenticated", "Sign in required");
   const body = schema.safeParse(await req.json().catch(() => null));
   if (!body.success || (body.data.kind === "episode" && !body.data.episodeId)) return apiError(422, "invalid", "Invalid payload");
-  await sql`INSERT INTO listening_history (user_id, kind, episode_id) VALUES (${user.id}, ${body.data.kind}, ${body.data.episodeId ?? null})`;
+  if (body.data.kind === "episode") {
+    const r = await sql`INSERT INTO listening_history (user_id, kind, episode_id)
+                        SELECT ${user.id}, 'episode', e.id FROM episodes e WHERE e.id = ${body.data.episodeId!} AND e.status = 'published' RETURNING 1`;
+    if (!r.length) return apiError(404, "not_found", "Unknown episode");
+  } else {
+    await sql`INSERT INTO listening_history (user_id, kind) VALUES (${user.id}, 'live')`;
+  }
   return json({ ok: true });
 }
 
@@ -19,7 +25,7 @@ export async function GET() {
   const user = await getCurrentUser();
   if (!user) return apiError(401, "unauthenticated", "Sign in required");
   const rows = await sql`SELECT h.kind, h.episode_id, e.title, h.started_at FROM listening_history h
-                         LEFT JOIN episodes e ON e.id = h.episode_id WHERE h.user_id = ${user.id}
+                         LEFT JOIN episodes e ON e.id = h.episode_id AND e.status = 'published' WHERE h.user_id = ${user.id}
                          ORDER BY h.started_at DESC LIMIT 50`;
   return json({ items: rows });
 }

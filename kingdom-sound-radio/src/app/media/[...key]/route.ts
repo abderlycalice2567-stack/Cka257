@@ -14,8 +14,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ key: string[] }
   const key = parts.join("/");
   const rows = await sql<{ mime_type: string; public: boolean }[]>`
     SELECT a.mime_type,
-           (EXISTS (SELECT 1 FROM episodes e WHERE e.audio_asset_id = a.id AND e.status = 'published' AND e.published_at <= now())
-            OR EXISTS (SELECT 1 FROM episodes e WHERE e.cover_asset_id = a.id AND e.status = 'published')
+           (EXISTS (SELECT 1 FROM episodes e JOIN programs ep ON ep.id = e.program_id AND ep.status = 'published'
+                     WHERE e.audio_asset_id = a.id AND e.status = 'published' AND e.published_at <= now())
+            OR EXISTS (SELECT 1 FROM episodes e JOIN programs ep ON ep.id = e.program_id AND ep.status = 'published'
+                     WHERE e.cover_asset_id = a.id AND e.status = 'published')
             OR EXISTS (SELECT 1 FROM programs p WHERE p.cover_asset_id = a.id AND p.status = 'published')
             OR EXISTS (SELECT 1 FROM presenters pr WHERE pr.photo_asset_id = a.id AND pr.published)) AS public
       FROM media_assets a WHERE a.storage_key = ${key}`;
