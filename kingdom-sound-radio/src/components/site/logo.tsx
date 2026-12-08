@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-/** Station emblem (cross, crown of thorns, microphone, headphones) from the official logo. */
+/** Station emblem (flame dove, crown of thorns, microphone, headphones) from the official logo. */
 export function Emblem({ size = 40, className = "" }: { size?: number; className?: string }) {
   return (
     <img

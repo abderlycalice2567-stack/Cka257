@@ -42,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const sections: Record<string, React.ReactNode> = {
     hero: (
-      <section key="hero" className="relative overflow-hidden bg-[#000F24] text-ivory">
+      <section key="hero" className="relative overflow-hidden bg-[#071327] text-ivory">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: "radial-gradient(45% 65% at 75% 40%, rgba(37,99,235,.22), transparent 70%), radial-gradient(35% 50% at 10% 90%, rgba(212,175,55,.12), transparent 70%)" }} />
         <div className="container relative grid gap-6 pb-16 pt-8 md:pb-24 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10 lg:pt-14">
           <div className="order-2 lg:order-1">

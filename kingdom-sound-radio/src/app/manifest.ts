@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Broadcasting Faith. Connecting Communities. Transforming Lives.",
     start_url: "/",
     display: "standalone",
-    background_color: "#000F24",
+    background_color: "#071327",
     theme_color: "#0B1120",
     categories: ["music", "news", "lifestyle"],
     icons: [

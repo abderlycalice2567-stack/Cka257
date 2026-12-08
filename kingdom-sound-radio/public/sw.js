@@ -1,7 +1,7 @@
 // The Kingdom Sound Radio — service worker.
 // Network-first for public pages and the schedule API, with an offline copy.
 // Never caches account, admin, auth, media streams or form submissions.
-const VERSION = "ksr-v2";
+const VERSION = "ksr-v3";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRIVATE = /^\/(admin|api\/v1\/(account|favorites|follows|listening|notifications|reminders|donations|prayer|testimon))|\/(account|sign-in|sign-up|reset-password|verify-email|forgot-password)/;
