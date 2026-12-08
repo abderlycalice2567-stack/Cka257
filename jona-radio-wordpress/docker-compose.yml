@@ -1,0 +1,53 @@
+# Local development only. Staging/production run on managed WordPress hosting
+# (see docs/DEPLOYMENT.md). Usage: cp .env.example .env && docker compose up -d
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-jona}
+      MARIADB_USER: ${DB_USER:-jona}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    restart: unless-stopped
+    depends_on: [db]
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-jona}
+      WORDPRESS_DB_USER: ${DB_USER:-jona}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'development' );
+        define( 'WP_DEBUG', true );
+        define( 'WP_DEBUG_LOG', true );
+        define( 'DISALLOW_FILE_EDIT', true );
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/plugins/jona-radio-core:/var/www/html/wp-content/plugins/jona-radio-core
+      - ./wp-content/themes/jona-radio:/var/www/html/wp-content/themes/jona-radio
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    depends_on: [db, wordpress]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: ${DB_NAME:-jona}
+      WORDPRESS_DB_USER: ${DB_USER:-jona}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/plugins/jona-radio-core:/var/www/html/wp-content/plugins/jona-radio-core
+      - ./wp-content/themes/jona-radio:/var/www/html/wp-content/themes/jona-radio
+
+volumes:
+  db:
+  wp:

@@ -1,0 +1,6 @@
+/* Block editor: approximate the front-end typography. */
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Playfair Display"; font-weight: 400 900; font-display: swap; src: url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2-variations"); }
+body { font-family: "Inter", system-ui, sans-serif; color: #1b2533; font-size: 17px; line-height: 1.75; }
+h1, h2, h3, h4, .editor-post-title__input { font-family: "Playfair Display", Georgia, serif; color: #10233f; }
+blockquote { border-left: 4px solid #c9a44c; padding-left: 1.25em; font-family: "Playfair Display", Georgia, serif; font-style: italic; }

@@ -1,0 +1,13 @@
+/*
+Theme Name:        Jona Radio
+Theme URI:         https://jonaradio.net/
+Description:       Thème sur mesure de Jona Radio : léger, accessible, lecteur audio persistant. Nécessite l’extension « Jona Radio — Fonctionnalités », qui porte toute la logique métier.
+Version:           1.0.0
+Requires at least: 6.4
+Requires PHP:      8.1
+Author:            Jona Consulting
+License:           GPL-2.0-or-later
+Text Domain:       jona-radio
+*/
+
+/* Styles live in assets/css/main.css (enqueued by functions.php). */

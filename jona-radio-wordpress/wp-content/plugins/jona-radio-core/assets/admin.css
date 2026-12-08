@@ -1,0 +1,8 @@
+.jona-fields th { width: 220px; }
+.jona-media__preview { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.jona-media__preview img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; }
+.jona-select[multiple] { min-width: 280px; }
+.jona-launch td, .jona-launch th { vertical-align: top; }
+.jona-launch .ok { color: #1a7f37; font-weight: 600; }
+.jona-launch .todo { color: #b32d2e; font-weight: 600; }
+.jona-inquiry-body { white-space: pre-wrap; background: #fff; border: 1px solid #dcdcde; padding: 12px; max-width: 760px; }
