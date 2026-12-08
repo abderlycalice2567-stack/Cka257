@@ -1,4 +1,5 @@
 import "server-only";
+import { clientIpFromHeaders } from "@/lib/client-ip";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -24,8 +25,7 @@ export type CurrentUser = {
 };
 
 export async function clientIp(): Promise<string> {
-  const h = await headers();
-  return (h.get("x-forwarded-for")?.split(",")[0] || h.get("x-real-ip") || "unknown").trim();
+  return clientIpFromHeaders(await headers());
 }
 
 export async function createSession(userId: string) {

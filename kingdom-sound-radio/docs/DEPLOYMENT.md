@@ -37,7 +37,9 @@ Environment variables (see `.env.example`):
 | `RADIO_WEBHOOK_SECRET` | optional | AzuraCast web hook → `/api/v1/webhooks/radio` with header `X-Webhook-Token` |
 | `DATABASE_POOL_SIZE` | optional | Default 10 |
 
-Behind a proxy/CDN, make sure `X-Forwarded-For` and `Host` are forwarded (rate limits, origin checks).
+Client IPs (rate limits, audit log) come from `CF-Connecting-IP`, which Render's Cloudflare edge overwrites with the real visitor address (verified 2026-12-08: spoofed values are rejected). The first `X-Forwarded-For` entry is attacker-controlled and is never used. If the hosting changes, set `CLIENT_IP_HEADER` to the header the new edge sets, or the fallback uses the second-from-right `X-Forwarded-For` entry.
+
+Request bodies over 1 MB are refused (413) before Next reads them, unless the request goes to `/admin` with an active staff session — this keeps the 100 MB admin upload limit from being usable against public forms.
 
 ## 4. Domains (proposed)
 

@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIpFromHeaders } from "@/lib/client-ip";
 
 export function json(data: unknown, init: ResponseInit & { cache?: string } = {}) {
   const headers = new Headers(init.headers);
@@ -13,7 +14,7 @@ export function apiError(status: number, code: string, message: string, details?
 }
 
 export function ipOf(req: Request) {
-  return (req.headers.get("x-forwarded-for")?.split(",")[0] || req.headers.get("x-real-ip") || "unknown").trim();
+  return clientIpFromHeaders(req.headers);
 }
 
 /** 120 requests/minute per IP for public reads; returns a 429 response when exceeded. */

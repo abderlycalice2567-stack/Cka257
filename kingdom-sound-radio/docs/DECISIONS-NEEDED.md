@@ -34,3 +34,8 @@ Nothing below has been assumed in production configuration. Items marked ★ blo
 - Expected concurrent listeners (sizes the streaming server and bandwidth).
 - Monthly infrastructure budget (the brief's ~US$150/month estimate excludes bandwidth spikes, licensing and payment fees).
 - Development team capacity for the remaining phases.
+
+## Security review follow-ups (2026-12-08)
+- Recurring donations: the Stripe webhook records the first checkout only. Before enabling monthly giving, handle `invoice.paid`, refunds and cancellations so finance totals stay correct.
+- Sign-up tells a visitor when an email already has an account (it then suggests signing in). This is a deliberate usability trade-off, rate-limited per IP; switching to an email-confirmation-first sign-up would remove it.
+- Dev-only dependency advisories (vitest, postcss, cross-spawn, minimatch) don't ship to production (`npm audit --omit=dev` = 0). Upgrade vitest to the next major when convenient.

@@ -126,3 +126,16 @@ describe("safeRedirectPath", async () => {
     (v) => expect(safeRedirectPath(v, "/en/account")).toBe("/en/account"),
   );
 });
+
+describe("clientIpFromHeaders", async () => {
+  const { clientIpFromHeaders } = await import("@/lib/client-ip");
+  it("prefers the edge-set CF-Connecting-IP", () => {
+    expect(clientIpFromHeaders(new Headers({ "cf-connecting-ip": "69.1.1.1", "x-forwarded-for": "6.6.6.6, 69.1.1.1, 104.0.0.1" }))).toBe("69.1.1.1");
+  });
+  it("ignores spoofed leading X-Forwarded-For entries", () => {
+    expect(clientIpFromHeaders(new Headers({ "x-forwarded-for": "6.6.6.6, 5.5.5.5,69.1.1.1, 104.0.0.1" }))).toBe("69.1.1.1");
+  });
+  it("falls back to unknown", () => {
+    expect(clientIpFromHeaders(new Headers())).toBe("unknown");
+  });
+});
